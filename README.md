@@ -20,7 +20,9 @@ Create an account with your name, email and a password. The Bride or Groom start
 | `src/legal.py` | Privacy Policy text. Writes `src/legal.json` and `privacy.html` |
 | `src/supabase-keys.json` | Supabase project URL and publishable key. Safe to be public; never put a secret key here |
 | `build.py` | Builds `index.html` from `src/` |
-| `sw.js` | Offline support. Bump `CACHE` on every release |
+| `src/help.json` | Help Center guides: groups, then each guide's steps, tips and related guides |
+| `help/img/` | Help Center pictures (made-up example wedding only). The build also tucks them into the one-file preview |
+| `sw.js` | Offline support. Bump `CACHE` on every release; its number is also the version shown in Settings, App Version |
 | `lib/` | jsPDF (PDFs), SheetJS (Excel) and Supabase (sign-in and sharing) |
 | `supabase/setup.sql` | Database tables, access rules and functions. Paste into the Supabase SQL Editor and run. Safe to run again |
 | `tests/` | Browser tests. See `tests/README.md` |
@@ -32,8 +34,16 @@ Create an account with your name, email and a password. The Bride or Groom start
 # edit src/app.html
 python3 build.py --test       # writes index.html and a test copy
 node tests/flows.js           # plus any other tests that apply
-# bump CACHE in sw.js, commit, push to main. GitHub Pages publishes it.
+# bump CACHE in sw.js, add a line to WHATS_NEW in src/app.html,
+# run the build again, commit, push to main. GitHub Pages publishes it.
 ```
+
+### Keeping the Help Center current
+
+After a round of changes, check each guide in `src/help.json` against the screens it describes
+(labels, button names, step order), retake pictures for any screen that changed, and add a guide
+for anything new. Pictures are phone-width crops of the example wedding, saved as `.webp` about
+600 pixels wide in `help/img/`, named in each step's third field.
 
 ## Supabase settings this app expects
 

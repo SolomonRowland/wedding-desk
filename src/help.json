@@ -1,0 +1,718 @@
+{
+ "groups": [
+  {
+   "t": "Getting Started",
+   "ids": [
+    "nav",
+    "account",
+    "start",
+    "search"
+   ]
+  },
+  {
+   "t": "Planning",
+   "ids": [
+    "tasks",
+    "decisions",
+    "schedule",
+    "lists"
+   ]
+  },
+  {
+   "t": "Guests",
+   "ids": [
+    "guests",
+    "rsvp",
+    "seating",
+    "stay"
+   ]
+  },
+  {
+   "t": "Money and Vendors",
+   "ids": [
+    "budget",
+    "vendors",
+    "places"
+   ]
+  },
+  {
+   "t": "Sharing and Settings",
+   "ids": [
+    "together",
+    "share",
+    "excel",
+    "remind",
+    "settings",
+    "update"
+   ]
+  }
+ ],
+ "guides": {
+  "nav": {
+   "t": "Getting Around the App",
+   "s": "The tabs, the top buttons and how cards open",
+   "intro": "Everything lives under five tabs. Anything you tap, like a guest or a task, opens as a card that slides up over the page.",
+   "steps": [
+    [
+     "The five tabs",
+     "<b>Home</b> is your wedding at a glance. <b>Plan</b> holds tasks, the schedule, decisions and lists. <b>Guests</b> holds the guest list, RSVPs, seating, hotels and rides. <b>Money</b> holds the budget and payments. <b>Vendors</b> holds vendors, places and rentals.",
+     "nav-tabs"
+    ],
+    [
+     "The buttons on Home",
+     "The three round buttons at the top right of Home are always there. The magnifying glass searches everything. The question mark opens this Help Center. The gear opens Settings.",
+     "nav-home"
+    ],
+    [
+     "The buttons on every other page",
+     "Search sits at the top right of every page too. Next to it, the share button shares or prints the page you are on, and <b>Add</b> adds whatever fits that page: a task, a guest, a payment, a vendor and so on.",
+     "nav-page"
+    ],
+    [
+     "Cards slide up",
+     "Tap a guest, vendor, task or payment and its card slides up. The back button at the top left shows where it takes you. Swipe the card down to close it.",
+     "nav-sheet"
+    ],
+    [
+     "On a computer",
+     "Screens wider than a tablet get a sidebar on the left with every tab, plus Search, Help Center and Settings at the bottom. Cards open in the middle of the screen.",
+     "desk-home"
+    ]
+   ],
+   "tips": [
+    "Tap a tile on Home, like Guests or Budget, to jump straight to that page.",
+    "Nothing needs a Save button except forms. Ticks, RSVP changes and table picks save the moment you tap them."
+   ],
+   "see": [
+    "search",
+    "settings",
+    "start"
+   ]
+  },
+  "account": {
+   "t": "Create Your Account and Sign In",
+   "s": "Name, email and password, with no email to confirm",
+   "intro": "An account lets you open your plan on any phone or computer and plan together with your partner and wedding party. The app never sends you email.",
+   "steps": [
+    [
+     "Create your account",
+     "Open the app and tap <b>Create Account</b>. Type your name, your email and a password of at least 8 characters, then tap Create Account. You are in right away.",
+     "acct-create"
+    ],
+    [
+     "Sign in on another phone or computer",
+     "Tap <b>Sign In</b> and use the same email and password. Your plan is there, with every change from every device.",
+     "acct-signin"
+    ],
+    [
+     "Joining someone else’s wedding",
+     "If someone sent you an invite code, create your account first, then type the code when the app asks for it. You land in their plan with the access they chose for you.",
+     ""
+    ]
+   ],
+   "tips": [
+    "Forgot your password? Ask the person who shared The Wedding Desk with you to reset it. Once you are in, change it in Settings, My Account.",
+    "Signing out clears the plan from that phone. It stays saved online, and comes back when you sign in again.",
+    "Once you have signed in on a phone, the plan opens and saves there even with no signal. Changes sync when you are back online."
+   ],
+   "see": [
+    "together",
+    "settings"
+   ]
+  },
+  "start": {
+   "t": "Start Your Own Wedding",
+   "s": "Clear the example and add your details",
+   "intro": "The app opens with an example wedding so you can see how everything works. When you are ready, clear it and add your own.",
+   "steps": [
+    [
+     "Clear the example",
+     "Open Settings, then <b>Excel and Backup</b>, and tap <b>Start My Own Wedding</b>. Every example task, guest, payment and vendor is cleared. The 200-plus decisions stay, with blank answers, ready for you.",
+     "set-data"
+    ],
+    [
+     "Add your wedding details",
+     "Open Settings, then <b>Wedding Details</b>. Add both names, the date, the ceremony time and the venue, then tap Save Changes. Home shows the countdown right away.",
+     "set-wed"
+    ],
+    [
+     "Check Home",
+     "Home now shows your names, date, venue and days to go. The This Week card fills in as you add tasks and payments.",
+     "nav-home"
+    ]
+   ],
+   "tips": [
+    "Already planning in Excel? Use Import from Excel instead, on the same Settings page.",
+    "You can bring the example back any time with Reload Example, on the same page."
+   ],
+   "see": [
+    "excel",
+    "settings",
+    "tasks"
+   ],
+   "go": [
+    "home",
+    "",
+    "Go to Home"
+   ]
+  },
+  "search": {
+   "t": "Search Everything",
+   "s": "Find any guest, vendor, task or song from any page",
+   "intro": "The magnifying glass at the top right of every page searches your whole plan at once.",
+   "steps": [
+    [
+     "Open Search",
+     "Tap the magnifying glass at the top right. On a computer, it is also in the sidebar.",
+     "nav-page"
+    ],
+    [
+     "Type a few letters",
+     "Type a name, a phone number, a vendor, a song or a word from a note. Results show as you type, grouped into Guests, Vendors, Tasks, Decisions, Schedule, Payments, Budget, Places, Hotels, Rides, Rentals, Songs, Photo Shots, Packing, Risks and Help Guides.",
+     "search-results"
+    ],
+    [
+     "Open a result",
+     "Tap a result to open its card. The back button brings you back to your search, with your words still in the box.",
+     ""
+    ]
+   ],
+   "tips": [
+    "Type two words, like morgan table, to find only the rows that have both.",
+    "Each group shows its first 8 matches. Type a little more to narrow a long list down."
+   ],
+   "see": [
+    "nav",
+    "guests"
+   ]
+  },
+  "tasks": {
+   "t": "Tasks",
+   "s": "Add, finish and undo your to-dos",
+   "intro": "Plan, then Tasks, is your to-do list, sorted by due date with anything overdue at the top.",
+   "steps": [
+    [
+     "Your list",
+     "The chips at the top show All to Do, Overdue and Next 30 Days. Each task shows who owns it, its category and when it is due. A red tag means it is overdue or urgent.",
+     "task-list"
+    ],
+    [
+     "Add or change a task",
+     "Tap <b>Add</b> at the top right for a new task, or tap any task to change it. Fill in what needs to happen, the due date, who does it, the priority and a category, then tap Save Changes.",
+     "task-form"
+    ],
+    [
+     "Mark it done",
+     "Tap the circle next to a task. It moves to Completed at the bottom of the page, crossed off. Tap Undo on the message that appears, or tap the circle again in Completed, to bring it back.",
+     "task-done"
+    ]
+   ],
+   "tips": [
+    "Tasks with an Auto tag were added by a Smart Step, like a deposit reminder after a vendor contract is signed.",
+    "Delete Task is at the bottom of each task. It asks first, and you can undo right after."
+   ],
+   "see": [
+    "decisions",
+    "remind",
+    "share"
+   ],
+   "go": [
+    "plan",
+    "tasks",
+    "Open Tasks"
+   ]
+  },
+  "decisions": {
+   "t": "Decisions",
+   "s": "Over 200 questions a coordinator would ask",
+   "intro": "Decisions is a checklist of the questions every wedding has to answer, from the guest count to who holds the rings. Each one says when to decide it.",
+   "steps": [
+    [
+     "Start with Decide Now",
+     "Plan, then Decisions. The bar shows how many are settled. <b>Decide Now</b> lists the ones that should be answered at this point in your planning. Still Open and Settled show the rest.",
+     "dec-list"
+    ],
+    [
+     "Answer a question",
+     "Tap a question. Type your answer, set the status to <b>Decided</b>, and add the next step if there is one. Tap Save Changes.",
+     "dec-form"
+    ],
+    [
+     "The next step becomes a task",
+     "When a question is marked Decided, its next step is added to your tasks with a sensible due date. You can turn this off in Settings, Smart Steps.",
+     ""
+    ]
+   ],
+   "tips": [
+    "Questions are grouped by topic, like Guests and Invitations or Wedding Party.",
+    "Share or print your answers from the share button on the Decisions page."
+   ],
+   "see": [
+    "tasks",
+    "settings"
+   ],
+   "go": [
+    "plan",
+    "questions",
+    "Open Decisions"
+   ]
+  },
+  "schedule": {
+   "t": "Wedding-Day Schedule",
+   "s": "Every event, minute by minute",
+   "intro": "Plan, then Schedule, holds every event from the shower to the farewell brunch, each with its own timeline.",
+   "steps": [
+    [
+     "See the whole weekend",
+     "Each event has its own card with its date. Inside, every moment shows its time, what happens, who is in charge and where.",
+     "sched-list"
+    ],
+    [
+     "Add or change a moment",
+     "Tap <b>Add</b> for a new one, or tap a moment to change it. Pick which event it belongs to, the date and time, and who is in charge. The buttons at the top call, text or email that person.",
+     "sched-form"
+    ],
+    [
+     "Share it with everyone",
+     "Tap the share button on the Schedule page to send the timeline as a PDF, print it, or copy it into a text.",
+     ""
+    ]
+   ],
+   "tips": [
+    "Add Dates to My Calendar, in Settings, puts every schedule time on your phone calendar."
+   ],
+   "see": [
+    "lists",
+    "share",
+    "remind"
+   ],
+   "go": [
+    "plan",
+    "dayof",
+    "Open the Schedule"
+   ]
+  },
+  "lists": {
+   "t": "Photos, Music, Packing and Risks",
+   "s": "The lists that keep the day on track",
+   "intro": "Plan, then Lists, holds four lists you will want on the day.",
+   "steps": [
+    [
+     "Pick a list",
+     "<b>Photos</b> is your shot list for the photographer. <b>Music</b> is every song by moment, plus a Do Not Play list. <b>Packing</b> is what to bring and who brings it. <b>Risks</b> is what could go wrong and the backup plan.",
+     "lists"
+    ],
+    [
+     "Tick things off",
+     "Tap the circle next to a photo shot when it is captured, or a packing item when it is packed. Tap any row to change it, and Add to put in a new one.",
+     ""
+    ]
+   ],
+   "tips": [
+    "Share or print any list from the share button, like the shot list for the photographer or the songs for the DJ."
+   ],
+   "see": [
+    "schedule",
+    "share"
+   ],
+   "go": [
+    "plan",
+    "lists",
+    "Open Lists"
+   ]
+  },
+  "guests": {
+   "t": "Guest List",
+   "s": "Add guests and reach them in one tap",
+   "intro": "Guests, then Guest List, holds everyone you invite, with their RSVP, meal and table.",
+   "steps": [
+    [
+     "Find a guest",
+     "Type in <b>Search guest</b>, or use the menu beside it to show only people who said yes, are still to reply, declined, are on the waitlist or are in the wedding party.",
+     "guest-top"
+    ],
+    [
+     "The list",
+     "Each guest shows their role, table and meal, with their RSVP on the right. Tap <b>Select Guests</b> to pick several at once.",
+     "guest-list"
+    ],
+    [
+     "A guest’s card",
+     "Tap a guest. The four buttons call, text, email or map them. Change their RSVP, meal and dietary needs right on the card; it saves as you tap.",
+     "guest-card"
+    ],
+    [
+     "Add or edit",
+     "Tap <b>Add</b> for a new guest, or the pencil on a card to edit. Add a mobile number, email and mailing address so you can reach them and send invitations.",
+     "guest-form"
+    ]
+   ],
+   "tips": [
+    "Remove Guest is at the bottom of the edit form. It asks first, and you can undo right after."
+   ],
+   "see": [
+    "rsvp",
+    "seating",
+    "stay"
+   ],
+   "go": [
+    "guests",
+    "list",
+    "Open the Guest List"
+   ]
+  },
+  "rsvp": {
+   "t": "RSVPs",
+   "s": "Ask for replies and record them",
+   "intro": "Ask for RSVPs by text or email from your own phone, then record each answer with one tap.",
+   "steps": [
+    [
+     "Who still needs to reply",
+     "At the top of the Guest List, the card shows how many are still to reply and how many you have asked. Tap Text or Email to ask, or Replies to record answers.",
+     "rsvp-bar"
+    ],
+    [
+     "Send the message",
+     "Pick a message, like RSVP request or RSVP reminder, and edit it if you like. {first} turns into each person’s first name. Tap a name and your phone opens a ready-to-send message to them.",
+     "rsvp-compose"
+    ],
+    [
+     "Record replies",
+     "When someone answers, tap <b>Replies</b>, choose their meal and tap Yes or No. Counts and Home update right away.",
+     "rsvp-replies"
+    ]
+   ],
+   "tips": [
+    "Add an RSVP website in Settings, RSVPs, and it goes into every message. Without one, guests just reply YES or NO with their meal.",
+    "Set the reply-by date and meal choices in Settings, RSVPs."
+   ],
+   "see": [
+    "guests",
+    "seating",
+    "settings"
+   ],
+   "go": [
+    "guests",
+    "list",
+    "Open the Guest List"
+   ]
+  },
+  "seating": {
+   "t": "Seating",
+   "s": "Meal counts and who sits where",
+   "intro": "Guests, then Seating, shows meal counts, who still needs a table, and every table.",
+   "steps": [
+    [
+     "Meal counts and Needs a Table",
+     "The top card counts every meal for the caterer. Below it, anyone attending without a table has a picker; choose a table and they move there.",
+     "seat-list"
+    ],
+    [
+     "Open a table",
+     "Tap a table to see who is seated there with their meals. Pick a new table to move someone, or None to unseat them.",
+     "seat-table"
+    ]
+   ],
+   "tips": [
+    "The dots on each table show how full it is. A dietary tag means someone at that table has a dietary need.",
+    "Share or print the seating chart for the venue from the share button."
+   ],
+   "see": [
+    "guests",
+    "share"
+   ],
+   "go": [
+    "guests",
+    "seating",
+    "Open Seating"
+   ]
+  },
+  "stay": {
+   "t": "Hotels and Rides",
+   "s": "Room blocks and transportation",
+   "intro": "Guests, then Hotels and Rides, tracks hotel rooms for guests and every shuttle or car.",
+   "steps": [
+    [
+     "Hotel rooms",
+     "Each room shows the guest, the hotel, the confirmation number and whether it is confirmed. Tap a row to change it, or Add for a new one.",
+     "stay"
+    ],
+    [
+     "Rides",
+     "Below the rooms, each ride shows the service, the company, the pickup time and its status.",
+     ""
+    ]
+   ],
+   "tips": [],
+   "see": [
+    "guests",
+    "vendors"
+   ],
+   "go": [
+    "guests",
+    "stay",
+    "Open Hotels and Rides"
+   ]
+  },
+  "budget": {
+   "t": "Budget and Payments",
+   "s": "What you planned, booked and paid",
+   "intro": "Money shows your budget by spending group and every payment, paid or still to come.",
+   "steps": [
+    [
+     "Budget",
+     "The top card shows your total budget, what is booked and what is paid. By Spending Group shows each group against its budget. Tap any budget line to change it.",
+     "money-budget"
+    ],
+    [
+     "Payments",
+     "Payments lists what is scheduled by due date, then what is paid. Tap <b>Mark Paid</b> when money goes out.",
+     "money-pay"
+    ],
+    [
+     "Add a payment",
+     "Tap Add. Pick the vendor, what it is for, the amount and due date, and the budget line. Turn on Already Paid if the money has gone out.",
+     "pay-form"
+    ]
+   ],
+   "tips": [
+    "Booked is what you have agreed to pay vendors. Paid is money already sent. The gap is what you still owe.",
+    "Add Dates to My Calendar, in Settings, reminds you three days before each payment is due."
+   ],
+   "see": [
+    "vendors",
+    "remind"
+   ],
+   "go": [
+    "money",
+    "budget",
+    "Open Money"
+   ]
+  },
+  "vendors": {
+   "t": "Vendors",
+   "s": "Track every vendor from first call to booked",
+   "intro": "Vendors, then Vendors, holds everyone you are talking to, with their status, contact details and what you owe.",
+   "steps": [
+    [
+     "The pipeline",
+     "The bar at the top shows how many are booked, deciding and prospects. Each vendor shows its type, contact and status, and what is still due.",
+     "vend-list"
+    ],
+    [
+     "A vendor’s card",
+     "Tap a vendor to call, text, email, map or open their website. Change the status as things move along. When it becomes Contract Signed, a deposit task is added for you.",
+     "vend-card"
+    ],
+    [
+     "Website and portal login",
+     "Tap the pencil to edit. Add their website and, if they gave you a client portal, the username and password. The password stays hidden until you tap the eye.",
+     "vend-login"
+    ]
+   ],
+   "tips": [
+    "Portal logins stay on this phone only. They are never put in Excel downloads, shared PDFs or the online copy, and people you invite cannot see them.",
+    "Add a tip on each vendor. Share, then Payment and Tip Envelopes, prints a list of every envelope for the day."
+   ],
+   "see": [
+    "budget",
+    "places",
+    "share"
+   ],
+   "go": [
+    "vendors",
+    "vendors",
+    "Open Vendors"
+   ]
+  },
+  "places": {
+   "t": "Places and Rentals",
+   "s": "Every address and every rented item",
+   "intro": "Vendors, then Places, holds every location with directions. Rentals tracks chairs, linens and everything else you are renting.",
+   "steps": [
+    [
+     "Places",
+     "Each place shows its address and notes. Tap the pin for directions in your maps app, or tap the place to change it.",
+     "places"
+    ],
+    [
+     "Rentals",
+     "Each item shows how many you need, how many are confirmed and its status. Tap a row to update it.",
+     "rentals"
+    ]
+   ],
+   "tips": [],
+   "see": [
+    "vendors",
+    "schedule"
+   ],
+   "go": [
+    "vendors",
+    "places",
+    "Open Places"
+   ]
+  },
+  "together": {
+   "t": "Plan Together",
+   "s": "Invite your partner, family or planner",
+   "intro": "With an account, everyone you invite sees the same plan, and changes save for everyone.",
+   "steps": [
+    [
+     "Who can see this plan",
+     "Open Settings, then <b>Who Can See This Plan</b>. Everyone in the wedding is listed with what they can do. Tap a person to change their access or remove them.",
+     "share-party"
+    ],
+    [
+     "Invite someone",
+     "Tap <b>Invite Someone</b> and choose Full Control, Can Edit or View Only. Tap Create Invite Code, then <b>Send It</b> to text it to them. Each code works once and lasts 14 days.",
+     "share-code"
+    ],
+    [
+     "They join",
+     "They open the app, create their account and type the code. They see the plan right away.",
+     "acct-create"
+    ]
+   ],
+   "tips": [
+    "Change My Role, on the same page, sets how you show to everyone, like Bride, Groom or Planner.",
+    "Vendor portal logins are never shared with people you invite."
+   ],
+   "see": [
+    "account",
+    "share"
+   ]
+  },
+  "share": {
+   "t": "Share or Print",
+   "s": "A clean summary of any page",
+   "intro": "The share button at the top of most pages makes a one-page summary anyone can read, ready to print, save as a PDF or paste into a text.",
+   "steps": [
+    [
+     "Choose what to share",
+     "Tap the share button at the top right. Pick what to include, like To Do Only or Include Completed, and who it is for. The preview below shows exactly what they will get.",
+     "share-sheet"
+    ],
+    [
+     "Vendor contacts and envelopes",
+     "On Vendors, choose Contact Sheet for a list of every booked vendor, or Payment and Tip Envelopes for what to put in each envelope on the day.",
+     "share-vendors"
+    ],
+    [
+     "Send it",
+     "Tap Save as PDF to attach it to a text or email, Print it, or Copy for a text to paste a short version into a message.",
+     ""
+    ]
+   ],
+   "tips": [
+    "What you share is a copy. People who get it will not see your later changes; invite them instead if they should."
+   ],
+   "see": [
+    "together",
+    "excel"
+   ]
+  },
+  "excel": {
+   "t": "Excel Import and Download",
+   "s": "Bring a workbook in, or take your plan out",
+   "intro": "Your plan matches the Wedding Desk Excel workbook tab for tab, so you can move between the two.",
+   "steps": [
+    [
+     "Open Excel and Backup",
+     "Settings, then <b>Excel and Backup</b>. <b>Import from Excel</b> brings in a Wedding Desk workbook. <b>Download Excel</b> gives you the full workbook, filled in.",
+     "set-data"
+    ],
+    [
+     "Check before it changes",
+     "After you pick a file, you see what was found. Choose to replace what is in the app or add to it.",
+     ""
+    ]
+   ],
+   "tips": [
+    "Download an Excel copy now and then as a backup.",
+    "The file opens in Excel, Numbers or Google Sheets. Vendor logins are never put in it."
+   ],
+   "see": [
+    "start",
+    "share"
+   ]
+  },
+  "remind": {
+   "t": "Reminders and Contact Windows",
+   "s": "Calendar alerts, and quiet hours for people",
+   "intro": "Put due dates on your own calendar, and choose when each person can be reached.",
+   "steps": [
+    [
+     "Add dates to your calendar",
+     "Settings, then <b>Reminders and Calendar</b>, then Add Dates to My Calendar. Every upcoming task, payment and wedding-day time goes onto your phone calendar with alerts. Run it again after big changes.",
+     "set-remind"
+    ],
+    [
+     "Set a contact window",
+     "Open anyone’s card and tap <b>Contact Window</b>. Pick Any Time, Set Hours or Wedding Day Only, and turn on Off-Limits on the Wedding Day if you like. Outside the window, Call, Text and Email point to the planner or day-of contact instead.",
+     "reach"
+    ]
+   ],
+   "tips": [
+    "Settings, Contact Windows, has one button to keep the bride and groom off-limits on the wedding day."
+   ],
+   "see": [
+    "tasks",
+    "settings"
+   ]
+  },
+  "settings": {
+   "t": "Settings",
+   "s": "Everything grouped into sections",
+   "intro": "Settings is a short menu. Each row opens its own page, so you only see what you came for.",
+   "steps": [
+    [
+     "The sections",
+     "<b>Your Wedding</b>: Wedding Details, RSVPs and Key Contacts. <b>People</b>: Who Can See This Plan, My Account and Contact Windows. <b>Helpers</b>: Smart Steps and Reminders. <b>Your Data</b>: Excel and Backup. <b>Help and App</b>: this Help Center, the tour, App Version and the Privacy Policy.",
+     "set-menu"
+    ],
+    [
+     "Change something",
+     "Tap a row, make your change and tap Save Changes. You land back on the Settings menu.",
+     "set-contacts"
+    ],
+    [
+     "Smart Steps",
+     "Turn each automation on or off: Decisions to Tasks, Deposit Reminders, Thank-You Reminders and Auto Check-Off.",
+     "set-auto"
+    ]
+   ],
+   "tips": [
+    "Open Settings from the gear on Home, or from the sidebar on a computer."
+   ],
+   "see": [
+    "update",
+    "together",
+    "start"
+   ]
+  },
+  "update": {
+   "t": "Updates and Pull to Refresh",
+   "s": "Get the newest version and the latest changes",
+   "intro": "The app updates itself, but you can check any time.",
+   "steps": [
+    [
+     "Pull down to refresh",
+     "In the app on your Home Screen, pull down from the top of any page and let go when the circle turns. It brings in the latest changes from everyone and checks for a new version.",
+     ""
+    ],
+    [
+     "App Version",
+     "Settings, then <b>App Version</b>, shows your version and whether a newer one is ready. Tap <b>Update App</b> to get it. What’s New lists recent changes.",
+     "set-appver"
+    ]
+   ],
+   "tips": [
+    "In a browser, pull down or reload the page the usual way.",
+    "Changes you made offline are saved first, before the app updates."
+   ],
+   "see": [
+    "settings"
+   ]
+  }
+ }
+}

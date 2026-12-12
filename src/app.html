@@ -494,7 +494,8 @@ button.tcard:active { transform: scale(.97); }
 .tsel { flex: none; max-width: 112px; padding: 7px 26px 7px 10px !important; font-size: 13.5px !important; border-radius: 10px; }
 .row > button.main { text-align: left; min-width: 0; flex: 1; }
 #gsres .row .chev svg { width: 16px; height: 16px; color: var(--mauve); }
-#gsres .chev { display: grid; place-items: center; transform: rotate(-90deg); }
+#gsres .chev, .setcard .chev { display: grid; place-items: center; transform: rotate(-90deg); }
+.setcard .chev svg { width: 16px; height: 16px; color: var(--mauve); }
 .row .isdone, .row.isdone .t { }
 .selbtn { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 99px; background: var(--okbg); color: var(--plum); font: 600 12.5px var(--body); white-space: nowrap; }
 .selbtn svg { width: 14px; height: 14px; }
@@ -575,7 +576,7 @@ body:has(#layer .scrim) { overflow: hidden; }
 .tab { font-size: 11px; }
 .pill { font-size: 11px; padding: 3px 9px; }
 .grp, .sect, .top .eyebrow { font-size: 11px; }
-.top:not(.home) .eyebrow { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.top:not(.home) .eyebrow { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.35; }
 .sect, .grp { color: var(--label); }
 .date span, .date small { font-size: 10px !important; }
 .glance .l, .tile .l { font-size: 10.5px; }
@@ -624,6 +625,31 @@ body:has(#layer .scrim) { overflow: hidden; }
 
 /* ---------- desktop: sidebar, wider page, two-column cards, centered dialogs ---------- */
 .sbrand, .sfoot { display: none; }
+/* v45: settings sections, help center, search groups, pull to refresh */
+.setcard { padding: 4px 0; }
+.setcard .row { padding: 12px 14px; }
+.sic { width: 34px; height: 34px; flex: none; display: grid; place-items: center; border-radius: 10px; background: var(--blush); color: var(--deep); }
+.sic svg { width: 18px; height: 18px; }
+.setrow .m, .hrow .m { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.chg { margin: 6px 0 0; padding-left: 18px; font-size: 13px; color: var(--ink); } .chg li { margin: 3px 0; }
+.srch .sh { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; } .srch .sh span { color: var(--muted); font-size: 12px; }
+#gsres { display: grid; gap: 12px; }
+.hgrps { display: grid; gap: 14px; } .hgrp { display: grid; gap: 10px; } .hgrp[hidden], .hrow[hidden] { display: none; }
+.hsteps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.hstep { display: grid; grid-template-columns: minmax(0, 1fr) 44%; gap: 12px; align-items: start; background: var(--surface); border-radius: 14px; padding: 12px; }
+.hstep.noimg { grid-template-columns: 1fr; }
+.hnum { display: flex; gap: 8px; align-items: flex-start; } .hnum span { width: 22px; height: 22px; flex: none; border-radius: 50%; background: var(--blush); color: var(--deep); font: 700 11px/22px var(--body); text-align: center; margin-top: 1px; }
+.hnum b { font-weight: 600; line-height: 1.3; }
+.htx p { margin: 6px 0 0; font-size: 13.5px; line-height: 1.45; color: var(--ink); }
+.himg { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--petal); cursor: zoom-in; }
+.himg img { display: block; width: 100%; height: auto; max-height: 340px; object-fit: cover; object-position: top; }
+.htips ul { margin: 0; padding-left: 18px; font-size: 13.5px; } .htips li { margin: 4px 0; }
+.hzoom { position: fixed; inset: 0; z-index: 9999; background: rgba(40,20,24,.88); display: grid; place-items: center; padding: calc(env(safe-area-inset-top) + 16px) 12px calc(env(safe-area-inset-bottom) + 16px); cursor: zoom-out; }
+.hzoom img { max-width: min(100%, 560px); max-height: 100%; border-radius: 12px; background: #fff; object-fit: contain; }
+.hzoom .iconbtn { position: absolute; top: calc(env(safe-area-inset-top) + 12px); right: 12px; }
+.ptr { position: fixed; top: calc(env(safe-area-inset-top) + 8px); left: 50%; z-index: 60; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); color: var(--deep); box-shadow: 0 4px 14px rgba(0,0,0,.18); pointer-events: none; opacity: .7; }
+.ptr svg { width: 22px; height: 22px; } .ptr.go { opacity: 1; } .ptr.spin svg { animation: ptrspin .8s linear infinite; } @keyframes ptrspin { to { transform: rotate(360deg); } }
+@media (min-width: 700px) { .hstep { grid-template-columns: minmax(0, 1fr) min(42%, 290px); gap: 18px; padding: 14px 16px; } }
 @media (min-width: 1024px) {
   body { padding: 0 !important; margin: 0; background: var(--petal); }
   .app { max-width: none; margin: 0 0 0 248px; border-radius: 0 !important; box-shadow: none; min-height: 100vh !important; background: var(--petal); overflow: visible !important; }
@@ -716,6 +742,10 @@ const I = {
   trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',
   globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>',
   eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5M8 7h8M8 11h6"/></svg>',
+  refresh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
   heart:'<svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 17.5s-6.5-4.1-6.5-8.6A3.6 3.6 0 0 1 10 6.6a3.6 3.6 0 0 1 6.5 2.3c0 4.5-6.5 8.6-6.5 8.6z"/></svg>',
 };
 
@@ -873,7 +903,7 @@ function go(tab, sub, filter) {
   render(); window.scrollTo(0, 0); view.classList.remove('enter'); void view.offsetWidth; view.classList.add('enter');
 }
 let ADD_STYLE = 'pill';
-function startFresh() { S = freshState(); S.reach = {}; for (const k of ['tasks', 'risks', 'budget', 'payments', 'people', 'vendors', 'planner', 'locations', 'photos', 'music', 'rides', 'lodging', 'equipment']) S[k] = []; S.questions = S.questions.map(q => ({ ...q, Answer: '', Status: 'Not Started', 'Action Item': '', Notes: '' })); S.details = { couple: '', eng: '', wd: '', time: '', venue: '', street: '', city: '', target: '', planner: '', pphone: '', doc: '', dphone: '', rsvpBy: '', rsvpLink: '', meals: 'Chicken, Beef, Fish, Vegetarian', pemail: '', paddr: '', demail: '', daddr: '' }; S.own = true; S.seenWelcome = true; save(); closeSheet(); go('home'); toast('All clear. Add your details to begin.', { label: 'Settings', fn: settingsSheet }); }
+function startFresh() { S = freshState(); S.reach = {}; for (const k of ['tasks', 'risks', 'budget', 'payments', 'people', 'vendors', 'planner', 'locations', 'photos', 'music', 'rides', 'lodging', 'equipment']) S[k] = []; S.questions = S.questions.map(q => ({ ...q, Answer: '', Status: 'Not Started', 'Action Item': '', Notes: '' })); S.details = { couple: '', eng: '', wd: '', time: '', venue: '', street: '', city: '', target: '', planner: '', pphone: '', doc: '', dphone: '', rsvpBy: '', rsvpLink: '', meals: 'Chicken, Beef, Fish, Vegetarian', pemail: '', paddr: '', demail: '', daddr: '' }; S.own = true; S.seenWelcome = true; save(); closeSheet(); go('home'); toast('All clear. Add your details to begin.', { label: 'Add Details', fn: () => setPage('wed') }); }
 function confirmBox(title, msg, ok, fn) {
   document.querySelector('.cfm')?.remove();
   const el = document.createElement('div'); el.className = 'cfm'; el.setAttribute('role', 'alertdialog'); el.setAttribute('aria-modal', 'true');
@@ -885,11 +915,11 @@ function render() {
   const cpl = (S.details && S.details.couple) || '';
   document.getElementById('tabs').innerHTML = `<div class="sbrand"><div class="smark">WD</div><div><b>The Wedding Desk</b>${cpl ? `<span>${esc(cpl)}</span>` : ''}</div></div>`
     + TABS.map(([k, l]) => `<button class="tab" data-go="${k}" ${UI.tab === k ? 'aria-current="page"' : ''}>${I[k]}<span>${l}</span><i class="dot"></i></button>`).join('')
-    + `<div class="sfoot"><button class="tab" data-act="search">${I.search}<span>Search</span></button><button class="tab" data-act="help">${I.help}<span>Info Center</span></button><button class="tab" data-act="settings">${I.gear}<span>Settings</span></button></div>`;
+    + `<div class="sfoot"><button class="tab" data-act="search">${I.search}<span>Search</span></button><button class="tab" data-act="help">${I.help}<span>Help Center</span></button><button class="tab" data-act="settings">${I.gear}<span>Settings</span></button></div>`;
   const r = { home: renderHome, plan: renderPlan, guests: renderGuests, money: renderMoney, vendors: renderVendors }[UI.tab]();
   const top = document.getElementById('top'); top.className = 'top' + (UI.tab === 'home' ? ' home' : '');
   const pill = r.fab && ADD_STYLE === 'pill' && !UI.selecting ? `<button class="addpill" data-act="${r.fab[0]}" ${r.fab[2] ? `data-k="${r.fab[2]}"` : ''} aria-label="Add ${r.fab[1]}">${I.plus}Add</button>` : '';
-  const act = UI.tab === 'home' ? hdrBtn('search', I.search, 'Search Everything') + hdrBtn('help', I.help, 'Info Center') + hdrBtn('settings', I.gear, 'Settings') : (r.act || '') + pill;
+  const act = UI.tab === 'home' ? hdrBtn('search', I.search, 'Search Everything') + hdrBtn('help', I.help, 'Help Center') + hdrBtn('settings', I.gear, 'Settings') : (UI.selecting ? '' : hdrBtn('search', I.search, 'Search Everything')) + (r.act || '') + pill;
   top.innerHTML = `<div class="hrow"><div class="htxt"><div class="eyebrow">${esc(r.eyebrow)}</div><h1>${esc(r.title)}</h1>${r.sub ? `<div class="hsub">${r.sub}</div>` : ''}</div><div class="act">${act}</div></div>${r.head || ''}${r.tabs || ''}${r.tools || ''}`;
   view.innerHTML = r.html; view.dataset.tab = UI.tab;
   let fab = document.getElementById('fab'); if (!fab) { fab = document.createElement('button'); fab.id = 'fab'; fab.className = 'fab'; document.body.appendChild(fab); }
@@ -934,7 +964,7 @@ function renderHome() {
   const pays = pays0.filter(p => p !== focus.pay).slice(0, 2);
   const cheer = s.done ? `${s.done} task${s.done === 1 ? '' : 's'} done${s.booked ? ` and ${s.booked} vendor${s.booked === 1 ? '' : 's'} booked` : ''}. You're doing beautifully.` : (d.wd ? 'One step at a time. You have this.' : '');
   const head = `<div class="hsub">${[d.venue, d.city, d.time ? time12(d.time) : ''].filter(Boolean).map(esc).join(' · ') || 'Add your names, date and venue to get started.'}</div>
-    ${d.wd ? `<div class="count"><b class="num">${s.togo}</b><span>Days to Go</span></div>` : `<button class="btn sm" data-act="settings" style="margin-top:12px;background:#fff;color:var(--deep);justify-self:start">${I.gear} Add Your Wedding Details</button>`}
+    ${d.wd ? `<div class="count"><b class="num">${s.togo}</b><span>Days to Go</span></div>` : `<button class="btn sm" data-act="settings" data-k="wed" style="margin-top:12px;background:#fff;color:var(--deep);justify-self:start">${I.gear} Add Your Wedding Details</button>`}
     <div class="tl"><div class="bar"><i style="width:${(s.pct * 100).toFixed(1)}%"></i></div>
     <div class="lbl"><span>${d.eng ? 'Engaged ' + fmtD(d.eng) : 'Planning Timeline'}</span><span>${Math.round(s.pct * 100)}% of Planning Time Used</span></div></div>`;
   return { eyebrow: d.wd ? longD(d.wd) : 'Your Wedding', title: d.couple || 'Welcome!', head, html: `
@@ -1196,23 +1226,35 @@ const tableSel = (i, cur, max) => `<select class="sel tsel" data-edit="${i}" dat
 /* ---------- search everything ---------- */
 function searchSheet() {
   sheet(`<h4>Search</h4>
-  <label class="search">${I.search}<input id="gs" type="search" placeholder="Search guest, vendor, task…" autocomplete="off"></label>
-  <div id="gsres"><div class="note" style="text-align:center;padding:14px 0">Find anyone or anything: guests, vendors, tasks, schedule, places and payments.</div></div>`);
-  setTimeout(() => document.getElementById('gs')?.focus(), 60);
+  <label class="search">${I.search}<input id="gs" type="search" placeholder="Search guests, vendors, tasks, songs…" autocomplete="off" enterkeyhint="search" value="${esc(UI.gq || '')}"></label>
+  <div id="gsres"></div>`);
+  searchResults(UI.gq || '');
+  setTimeout(() => { const i = document.getElementById('gs'); if (i && !UI.gq) i.focus(); }, 60);
 }
 function searchResults(q) {
-  q = q.trim().toLowerCase(); const box = document.getElementById('gsres'); if (!box) return;
-  if (q.length < 2) { box.innerHTML = '<div class="note" style="text-align:center;padding:14px 0">Type at least two letters.</div>'; return; }
-  const has = (...a) => a.join(' ').toLowerCase().includes(q), groups = [];
-  const add = (name, items) => { if (items.length) groups.push(`<div class="grp">${name} · ${items.length}</div>${items.slice(0, 8).join('')}`); };
+  UI.gq = q; q = q.trim().toLowerCase(); const box = document.getElementById('gsres'); if (!box) return;
+  if (q.length < 2) { box.innerHTML = `<div class="note" style="text-align:center;padding:14px 0">Find anyone or anything in your plan: guests, vendors, tasks, decisions, the schedule, payments, songs, hotels and more. Type at least two letters.</div>`; return; }
+  const words = q.split(/\s+/), has = (...a) => { const t = a.join(' ').toLowerCase(); return words.every(w => t.includes(w)); }, groups = [];
+  const add = (name, items) => { items = items.filter(Boolean); if (items.length) groups.push(`<section class="card flush srch"><div class="sh"><b>${name}</b><span>${items.length}</span></div>${items.slice(0, 8).join('')}${items.length > 8 ? `<div class="note" style="padding:8px 16px 10px">And ${items.length - 8} more. Type more to narrow it down.</div>` : ''}</section>`); };
   const row = (attr, t, m) => `<button class="row" ${attr}><div class="main"><div class="t">${esc(t)}</div><div class="m">${esc(m || '')}</div></div><span class="chev">${I.chev}</span></button>`;
-  add('Guests', S.people.map((p, i) => has(p.Name, p.Phone, p.Email, p.Relationship, p['Individual Role'], p.Address) ? row(`data-guest="${i}"`, p.Name, [p['Individual Role'] || p.Relationship, p.RSVP === 'Invited' ? 'Awaiting reply' : p.RSVP, p.Table ? 'Table ' + p.Table : ''].filter(Boolean).join(' · ')) : '').filter(Boolean));
-  add('Vendors', S.vendors.map((v, i) => has(v.Company, v.Contact, v['Vendor Type'], v.Phone, v.Email) ? row(`data-vendor="${i}"`, v.Company, [v['Vendor Type'], v.Contact, v['Vendor Status']].filter(Boolean).join(' · ')) : '').filter(Boolean));
-  add('Tasks', S.tasks.map((t, i) => has(t.Task, t.Notes, t.Owner, t.Category) ? row(`data-edittask="${i}"`, t.Task, [t.Owner, OPEN(t) ? (t['Due Date'] ? 'Due ' + fmtD(t['Due Date']) : '') : 'Done'].filter(Boolean).join(' · ')) : '').filter(Boolean));
-  add('Schedule', S.planner.map((e, i) => has(e.Activity, e.Owner, e.Notes, e['Day Of']) ? row(`data-row="planner:${i}"`, e.Activity, [e['Day Of'], time12(e.Time), e.Owner].filter(Boolean).join(' · ')) : '').filter(Boolean));
-  add('Places', S.locations.map((l, i) => has(l['Location Name'], l['Location Address'], l.Notes) ? row(`data-row="locations:${i}"`, l['Location Name'], l['Location Address']) : '').filter(Boolean));
-  add('Payments', S.payments.map((p, i) => has(p.Vendor, p.Payment, p.Category) ? row(`data-row="payments:${i}"`, `${p.Vendor} · ${money(p.Amount)}`, [p.Payment, p.Status === 'Paid' ? 'Paid' : 'Due ' + fmtD(p['Due Date'])].join(' · ')) : '').filter(Boolean));
-  box.innerHTML = groups.length ? `<section class="card flush" style="margin-top:12px">${groups.join('')}</section>` : `<div class="empty">Nothing matches “${esc(q)}”.</div>`;
+  const L = k => S[k] || [];
+  add('Guests', L('people').map((p, i) => has(p.Name, p.Phone, p.Email, p.Relationship, p['Individual Role'], p.Address, p.Table ? 'table ' + p.Table : '') && row(`data-guest="${i}"`, p.Name, [p['Individual Role'] || p.Relationship, p.RSVP === 'Invited' ? 'Awaiting reply' : p.RSVP, p.Table ? 'Table ' + p.Table : ''].filter(Boolean).join(' · '))));
+  add('Vendors', L('vendors').map((v, i) => has(v.Company, v.Contact, v['Vendor Type'], v.Phone, v.Email, v.Notes) && row(`data-vendor="${i}"`, v.Company, [v['Vendor Type'], v.Contact, v['Vendor Status']].filter(Boolean).join(' · '))));
+  add('Tasks', L('tasks').map((t, i) => has(t.Task, t.Notes, t.Owner, t.Category) && row(`data-edittask="${i}"`, t.Task, [t.Owner, OPEN(t) ? (t['Due Date'] ? 'Due ' + fmtD(t['Due Date']) : '') : 'Done'].filter(Boolean).join(' · '))));
+  add('Decisions', L('questions').map((x, i) => has(x.Question, x.Answer, x.Category, x['Action Item'], x.Notes) && row(`data-row="questions:${i}"`, x.Question, [x.Category, x.Answer || x.Status].filter(Boolean).join(' · '))));
+  add('Schedule', L('planner').map((e, i) => has(e.Activity, e.Owner, e.Notes, e['Day Of']) && row(`data-row="planner:${i}"`, e.Activity, [e['Day Of'], time12(e.Time), e.Owner].filter(Boolean).join(' · '))));
+  add('Payments', L('payments').map((p, i) => has(p.Vendor, p.Payment, p.Category, p.Notes) && row(`data-row="payments:${i}"`, `${p.Vendor} · ${money(p.Amount)}`, [p.Payment, p.Status === 'Paid' ? 'Paid' : 'Due ' + fmtD(p['Due Date'])].join(' · '))));
+  add('Budget', L('budget').map((b, i) => has(b.Category, b.Vendor, b.Notes) && row(`data-row="budget:${i}"`, [b.Category, b.Vendor].filter(Boolean).join(' · '), [b.Budget !== undefined && b.Budget !== '' ? 'Budget ' + money(b.Budget) : '', b.Actual ? 'Booked ' + money(b.Actual) : ''].filter(Boolean).join(' · '))));
+  add('Places', L('locations').map((l, i) => has(l['Location Name'], l['Location Address'], l.Notes) && row(`data-row="locations:${i}"`, l['Location Name'], l['Location Address'])));
+  add('Hotels', L('lodging').map((h, i) => has(h.Guest, h.Hotel, h.Confirmation) && row(`data-row="lodging:${i}"`, h.Guest, h.Hotel)));
+  add('Rides', L('rides').map((r, i) => has(r.Service, r.Vendor, r.Notes) && row(`data-row="rides:${i}"`, r.Service, [r.Vendor, r.Time ? time12(r.Time) : ''].filter(Boolean).join(' · '))));
+  add('Rentals', L('equipment').map((x, i) => has(x.Item, x.Category, x['Vendor / Source'], x.Notes) && row(`data-row="equipment:${i}"`, x.Item, [x.Category, x['Vendor / Source']].filter(Boolean).join(' · '))));
+  add('Songs', L('music').map((m, i) => has(m.Moment, m.Song, m.Notes) && row(`data-row="music:${i}"`, m.Song || m.Moment, m.Moment)));
+  add('Photo Shots', L('photos').map((p, i) => has(p['Shot Description'], p['Shot Category'], p.Location, p.Notes) && row(`data-row="photos:${i}"`, p['Shot Description'], [p['Shot Category'], p.Captured === 'Yes' ? 'Captured' : ''].filter(Boolean).join(' · '))));
+  add('Packing', L('packing').map((p, i) => has(p.Item, p.Category, p.Who, p.Notes) && row(`data-row="packing:${i}"`, p.Item, [p.Category, p.Who].filter(Boolean).join(' · '))));
+  add('Risks', L('risks').map((r, i) => has(r.Risk, r.Notes, r.Owner) && row(`data-row="risks:${i}"`, r.Risk, [r.Status, r.Owner].filter(Boolean).join(' · '))));
+  add('Help Guides', Object.keys(HELP.guides).map(k => { const g = HELP.guides[k]; return has(helpText(g)) && row(`data-act="helpguide" data-k="${k}"`, g.t, g.s); }));
+  box.innerHTML = groups.length ? groups.join('') : `<div class="empty">Nothing matches “${esc(q)}”. Try a shorter word or check the spelling.</div>`;
 }
 
 /* ---------- calendar (.ics) ---------- */
@@ -1650,7 +1692,7 @@ function savePay() {
   save(); closeSheet(); go('money', 'payments'); toast(`${money(amt)} ${paid ? 'payment logged' : 'payment scheduled'}`);
 }
 
-/* ---------- Info Center ---------- */
+/* ---------- tour and common questions ---------- */
 const CHAPTERS = [{"label": "Welcome", "t": 0}, {"label": "Create your account", "t": 15.7}, {"label": "Import from Excel", "t": 29.0}, {"label": "Home", "t": 45.8}, {"label": "Plan", "t": 56.9}, {"label": "Decisions", "t": 69.5}, {"label": "Schedule", "t": 79.3}, {"label": "Guests", "t": 87.6}, {"label": "RSVPs", "t": 104.8}, {"label": "Money", "t": 119.2}, {"label": "Vendors", "t": 129.7}, {"label": "Share or print", "t": 139.4}, {"label": "Plan together", "t": 151.3}, {"label": "On your computer", "t": 167.1}, {"label": "You’re ready", "t": 179.1}];
 function stopVideo() { const v = document.getElementById('tourv'); if (v) v.pause(); }
 function wireVideo(play) {
@@ -1661,90 +1703,190 @@ function wireVideo(play) {
   if (play) v.play().catch(() => {});
 }
 const FAQ = [
-  ['Where do I start?', 'Follow the five starter steps above, in order. Most couples spend the first week on guests and budget, then book vendors from there.'],
+  ['Where do I start?', 'Follow the five starter steps in the Help Center, in order. Most couples spend the first week on guests and budget, then book vendors from there.'],
   ['What does Home show?', 'The top card, This Week, shows only the few things that need you now: overdue or soon-due tasks, the next payment and any serious risk. The three tiles under it show guests coming, budget booked and tasks done. Tap a tile to open that area. Scroll down for payments, RSVPs and loose ends.'],
   ['How do Decisions work?', 'Decisions is a coordinator\'s checklist of over 200 questions, from the guest list to who holds the rings. Each one shows when to decide it and a short tip. Start with Decide Now, type your answer, and pick Decided: the next step is added to your tasks with a sensible due date.'],
   ['How do I go back?', 'Every card that opens has a back button at the top left. It shows where it takes you, like Guests or the person you were just looking at. You can also swipe the card down.'],
   ['How do I mark a task done, or undo it?', 'Tap the circle next to the task. It slides into the Completed section at the bottom of Plan, crossed off. Changed your mind? Tap Undo on the message that appears, or open Completed and tap the circle again.'],
   ['Where are the add buttons?', 'Tap Add at the top right. It adds whatever fits the page you are on: a task, a schedule event, a guest, a budget line, a payment, a vendor, a place or a rental. The share icon next to it shares or prints that page: tasks, the schedule, decisions, photo shots, songs, packing, seating, hotels, places, rentals and more.'],
-  ['What are smart steps?', 'Small automations that save you typing. For example, marking a decision Decided adds its next step to your tasks, and signing a vendor contract adds a deposit reminder. Tasks made this way show an Auto tag. You can turn each one off below.'],
+  ['What are smart steps?', 'Small automations that save you typing. For example, marking a decision Decided adds its next step to your tasks, and signing a vendor contract adds a deposit reminder. Tasks made this way show an Auto tag. You can turn each one off in Settings, Smart Steps.'],
   ['How do RSVP texts and emails work?', 'On the Guests tab, tap Text or Email in the "still to reply" card. Pick a message, then tap each name: your phone opens a ready-to-send message with their name and your details filled in. Replies come straight back to you. When someone answers, tap Replies and mark them Yes or No with their meal. Add an RSVP website in Settings if you have one and it goes in every message.'],
   ['How do I call, text, email or get directions?', 'Open any guest, vendor or key contact. The four buttons at the top call, text, email or map them. Text and email open with a message already written for you to edit. Tap any address to get directions in your phone\'s maps app. If something is missing, tap Add to fill it in.'],
   ['Where do I keep vendor website and portal logins?', 'Open a vendor and tap the pencil. Add their website and, if they gave you a client portal, the username and password. The password stays hidden until you tap the eye, and you can copy it with one tap. Logins stay on this phone only and are never put in Excel downloads or shared PDFs.'],
   ['Can I edit or remove anything?', 'Yes. Tap any row to change it: tasks, schedule events, budget lines, payments, places, rentals, hotel rooms, rides, songs, photo shots and risks. For a guest or vendor, tap the pencil. Every edit screen has a delete button, it asks first, and you can undo right after.'],
   ['How do I seat guests?', 'Open Guests, then Seating. Anyone attending without a table is listed at the top with a table picker. Tap a table to see who is there and move people around.'],
-  ['Can the app remind me about due dates?', 'Yes. In Settings, tap Add Dates to My Calendar. Every upcoming task, payment and wedding-day time goes onto your phone calendar with alerts, and payments remind you three days early. Run it again after big changes.'],
+  ['Can the app remind me about due dates?', 'Yes. In Settings, open Reminders and Calendar and tap Add Dates to My Calendar. Every upcoming task, payment and wedding-day time goes onto your phone calendar with alerts, and payments remind you three days early. Run it again after big changes.'],
   ['How should we handle vendor tips?', 'Add a tip on each vendor (the form shows what is typical for that kind of vendor). Then on Vendors, tap the share icon and choose Payment & Tip Envelopes for a printable list of every envelope to prepare for the day.'],
-  ['Can I search everything at once?', 'Yes. Tap the magnifying glass on Home to find any guest, vendor, task, schedule event, place or payment.'],
+  ['Can I search everything at once?', 'Yes. Tap the magnifying glass at the top right of any page. It finds guests, vendors, tasks, decisions, the schedule, payments, budget lines, places, hotels, rides, rentals, songs, photo shots, packing, risks and help guides.'],
   ['How do I share my task list with someone?', 'On Plan, tap the share icon at the top. Choose what to include, then Save as PDF to attach to a text or email, Print it, or Copy for a text to paste a quick version into a message.'],
   ['What is the difference between Booked and Paid?', 'Booked is what you have agreed to pay vendors. Paid is money already sent. The gap between them is what you still owe.'],
-  ['Can my fiancé or planner use this too?', () => CLOUD.on ? 'Yes. In Settings, under Who Can See This Plan, tap Invite Someone and send them the code. They create their own account, enter the code, and see the same plan. You choose whether each person has full control, can edit, or can only look. There are no ads or vendor sales calls.' : 'Your plan is saved privately on this phone, with no ads or vendor sales calls. To share, use the share icon on any page, or Download Excel in Settings and send the file. Your fiancé can import it on their phone.'],
+  ['Can my fiancé or planner use this too?', () => CLOUD.on ? 'Yes. In Settings, open Who Can See This Plan, tap Invite Someone and send them the code. They create their own account, enter the code, and see the same plan. You choose whether each person has full control, can edit, or can only look. There are no ads or vendor sales calls.' : 'Your plan is saved privately on this phone, with no ads or vendor sales calls. To share, use the share icon on any page, or Download Excel in Settings, Excel and Backup, and send the file. Your fiancé can import it on their phone.'],
   ['Does it work without a connection?', () => CLOUD.on ? 'Yes. Once you have signed in on a phone, the plan opens and saves there even with no signal, which helps at venues. Changes sync to everyone else when you are back online.' : 'Yes. Your plan is saved on this phone, so it works anywhere.'],
-  ['How long is the tour, and can I skip around?', 'It runs about two and a half minutes, with a narrator and soft music, so turn your sound on. Tap any chapter under the video, like Guests or Money, to jump straight to it, and pause any time.'],
-  ['Can I stop people from being contacted at certain times?', 'Yes. Open anyone\'s card (a guest, vendor or key contact) and tap Contact Window. Pick Any Time, Set Hours or Wedding Day Only, and turn on Off-Limits on the Wedding Day if you like. Outside that window the Call, Text and Email buttons pause and point to the planner or day-of contact instead, and group texts leave that person out. Settings has a one-tap button to keep the bride and groom off-limits on the wedding day.'],
+  ['How long is the tour, and can I skip around?', 'It runs just over three minutes, with a narrator and soft music, so turn your sound on. Tap any chapter under the video, like Guests or Money, to jump straight to it, and pause any time.'],
+  ['Can I stop people from being contacted at certain times?', 'Yes. Open anyone\'s card (a guest, vendor or key contact) and tap Contact Window. Pick Any Time, Set Hours or Wedding Day Only, and turn on Off-Limits on the Wedding Day if you like. Outside that window the Call, Text and Email buttons pause and point to the planner or day-of contact instead, and group texts leave that person out. Settings, Contact Windows, has a one-tap button to keep the bride and groom off-limits on the wedding day.'],
   ['Is there a spreadsheet version?', 'Yes. The Wedding Desk packet includes an Excel template, an example workbook and a user guide. The tabs match the app (Decisions, Tasks, Guests, Schedule and so on), so you can start in Excel and import it here, or download your plan from here and keep working in Excel on a computer.'],
-  ['Can I bring in my Excel workbook, or get my data out?', 'Yes. In Settings, tap Import from Excel and pick your Wedding Desk workbook. You will see what was found before anything changes, and can replace or add to what is in the app. Download Excel gives you the full workbook, Dashboard and every tab, filled in from the app. It opens in Excel, Numbers or Google Sheets, and imports back here the same way.'],
+  ['Can I bring in my Excel workbook, or get my data out?', 'Yes. In Settings, open Excel and Backup, tap Import from Excel and pick your Wedding Desk workbook. You will see what was found before anything changes, and can replace or add to what is in the app. Download Excel gives you the full workbook, Dashboard and every tab, filled in from the app. It opens in Excel, Numbers or Google Sheets, and imports back here the same way.'],
 ];
 const AUTOS = [['q', 'Decisions to Tasks', 'When a question is marked Decided, its next step becomes a task.'], ['vendor', 'Deposit Reminders', 'When a vendor\'s contract is signed, a "pay the deposit" task is added, due in a week.'], ['gift', 'Thank-You Reminders', 'When a gift is logged, a thank-you note task is added.'], ['thanks', 'Auto Check-Off', 'When you mark a thank-you as sent, its task is checked off.']];
 const NOTIFY = [['tasks', 'Task Reminders', 'A nudge 3 days before a task is due.'], ['pay', 'Payment Reminders', 'A heads-up a week before each vendor payment.'], ['rsvp', 'RSVP replies', 'Hear right away when a guest responds.'], ['digest', 'Weekly Summary', 'A Monday recap of what\'s coming up.']];
+/* ---------- Settings: a menu of sections, each opening its own page ---------- */
+const setRow = (k, icon, t, m) => `<button class="row setrow" data-act="setpg" data-k="${k}"><span class="sic">${icon}</span><div class="main"><div class="t">${t}</div><div class="m">${m}</div></div><span class="chev">${I.chev}</span></button>`;
+const SET_FOCUS = { venue: ['wed', 'st-venue'], planner: ['contacts', 'st-planner'], doc: ['contacts', 'st-doc'] };
 function settingsSheet(focusId) {
-  const d = S.details, [p1, p2] = (d.couple || '').split('&').map(x => x.trim());
-  const f = (id, label, val, type = 'text', extra = '') => `<div class="field"><label for="st-${id}">${label}</label><input id="st-${id}" type="${type}" value="${esc(val)}" ${extra}></div>`;
-  const sw = (grp, [k, a, b]) => `<div class="autorow"><span class="tx"><b>${a}</b><span class="note">${b}</span></span><button class="switch" role="switch" aria-checked="${!!S[grp][k]}" aria-label="${a}" data-act="${grp === 'auto' ? 'auto' : 'notify'}" data-k="${k}"></button></div>`;
-  S.notify = S.notify || { tasks: true, pay: true, rsvp: true, digest: false };
+  if (focusId) { const k = Object.keys(SET_FOCUS).find(x => 'st-' + x === focusId); if (k) return setPage(SET_FOCUS[k][0], focusId); }
+  const d = S.details, autosOn = AUTOS.filter(([k]) => S.auto[k]).length, nReach = Object.keys(S.reach || {}).length;
+  const who = CLOUD.wid ? `${CLOUD.members.length} ${CLOUD.members.length === 1 ? 'person' : 'people'}${CLOUD.me && CLOUD.me.access === 'owner' ? ' · invite someone' : ''}` : 'Only you, on this phone';
   sheet(`<h4>Settings</h4>
   <div class="sect">Your Wedding</div>
+  <section class="card flush setcard">
+    ${setRow('wed', I.heart, 'Wedding Details', esc([d.couple || 'Your names', d.wd ? fmtD(d.wd) : 'add the date', d.venue].filter(Boolean).join(' · ')))}
+    ${setRow('rsvp', I.mail, 'RSVPs', esc([d.rsvpBy ? 'Reply by ' + fmtD(d.rsvpBy) : 'Reply-by date', d.rsvpLink ? 'RSVP website' : 'meal choices'].join(' · ')))}
+    ${setRow('contacts', I.phone, 'Key Contacts', esc([d.planner || 'Planner', d.doc || 'day-of contact'].join(' · ')))}
+  </section>
+  <div class="sect">People</div>
+  <section class="card flush setcard">
+    ${setRow('party', I.guests, 'Who Can See This Plan', esc(who))}
+    ${CLOUD.wid && CLOUD.user ? setRow('account', I.user, 'My Account', esc([CLOUD.me ? CLOUD.me.name : '', CLOUD.user.email].filter(Boolean).join(' · '))) : ''}
+    ${setRow('reach', I.moon, 'Contact Windows', nReach ? `Set for ${nReach} ${nReach === 1 ? 'person' : 'people'}` : 'When people can be called or texted')}
+  </section>
+  <div class="sect">Helpers</div>
+  <section class="card flush setcard">
+    ${setRow('auto', I.spark, 'Smart Steps', `${autosOn} of ${AUTOS.length} on · tasks that add themselves`)}
+    ${setRow('remind', I.cal, 'Reminders and Calendar', 'Put due dates on your phone’s calendar')}
+  </section>
+  <div class="sect">Your Data</div>
+  <section class="card flush setcard">
+    ${setRow('data', I.xldown, 'Excel and Backup', S.lastExport ? 'Last Excel copy ' + esc(fmtD(S.lastExport)) : 'No Excel copy yet · import or download')}
+  </section>
+  <div class="sect">Help and App</div>
+  <section class="card flush setcard">
+    <button class="row setrow" data-act="help"><span class="sic">${I.book}</span><div class="main"><div class="t">Help Center</div><div class="m">Step-by-step guides with pictures</div></div><span class="chev">${I.chev}</span></button>
+    <button class="row setrow" data-act="help-play"><span class="sic">${I.play}</span><div class="main"><div class="t">App Tour</div><div class="m">Narrated video · 3:08</div></div><span class="chev">${I.chev}</span></button>
+    ${setRow('appver', I.refresh, 'App Version', `Version ${APP_VER} · check for updates`)}
+    <button class="row setrow" data-legal="privacy"><span class="sic">${I.lock}</span><div class="main"><div class="t">Privacy Policy</div><div class="m">What is saved and where</div></div><span class="chev">${I.chev}</span></button>
+  </section>
+  ${CLOUD.wid ? `<button class="btn alt sm" data-act="signout">Sign Out</button>` : ''}`);
+}
+const SET_TITLES = { wed: 'Wedding Details', rsvp: 'RSVPs', contacts: 'Key Contacts', party: 'Who Can See This Plan', account: 'My Account', reach: 'Contact Windows', auto: 'Smart Steps', remind: 'Reminders and Calendar', data: 'Excel and Backup', appver: 'App Version' };
+function setPage(k, focusId) {
+  const d = S.details, [p1, p2] = (d.couple || '').split('&').map(x => x.trim());
+  const f = (id, label, val, type = 'text', extra = '') => `<div class="field"><label for="st-${id}">${label}</label><input id="st-${id}" type="${type}" value="${esc(val)}" ${extra}></div>`;
+  const sw = (grp, [key, a, b]) => `<div class="autorow"><span class="tx"><b>${a}</b><span class="note">${b}</span></span><button class="switch" role="switch" aria-checked="${!!S[grp][key]}" aria-label="${a}" data-act="${grp === 'auto' ? 'auto' : 'notify'}" data-k="${key}"></button></div>`;
+  const save = `<button class="btn plum" data-act="savesettings">Save Changes</button>`;
+  let body = '';
+  if (k === 'wed') body = `<div class="lead">The basics that show on Home and in every message and printout.</div>
   <div class="two">${f('p1', 'Bride', p1)}${f('p2', 'Groom', p2 || '')}</div>
   <div class="two">${f('wd', 'Wedding Date', d.wd, 'date')}${f('time', 'Ceremony Time', d.time, 'time')}</div>
   ${f('venue', 'Venue', d.venue)}
   ${f('street', 'Venue Street Address', d.street, 'text', 'autocomplete="off"')}
   ${f('city', 'City, state, ZIP', d.city)}
-  <div class="two">${f('eng', 'Engaged on', d.eng, 'date')}${f('target', 'Guest Count Goal', d.target, 'number', 'min="0" inputmode="numeric"')}</div>
-  <div class="sect">RSVPs</div>
-  ${f('rsvpBy', 'Reply by', d.rsvpBy, 'date')}
+  <div class="two">${f('eng', 'Engaged on', d.eng, 'date')}${f('target', 'Guest Count Goal', d.target, 'number', 'min="0" inputmode="numeric"')}</div>${save}`;
+  else if (k === 'rsvp') body = `${f('rsvpBy', 'Reply by', d.rsvpBy, 'date')}
   ${f('meals', 'Meal Choices', d.meals, 'text', 'placeholder="Chicken, Beef, Fish"')}
   ${f('rsvpLink', 'RSVP website (optional)', d.rsvpLink, 'url', 'placeholder="https://…" autocomplete="off"')}
-  <div class="note" style="margin-top:-6px">Have an RSVP page on Zola, The Knot or your own site? Paste it and it goes in every RSVP message. Leave it blank and guests simply reply YES or NO with their meal.</div>
-  <div class="sect">Key Contacts · Planner</div>
+  <div class="note" style="margin-top:-6px">Have an RSVP page on Zola, The Knot or your own site? Paste it and it goes in every RSVP message. Leave it blank and guests simply reply YES or NO with their meal.</div>${save}`;
+  else if (k === 'contacts') body = `<div class="sect">Planner</div>
   ${f('planner', 'Planner Name', d.planner)}${f('pphone', 'Planner Phone', d.pphone, 'tel')}${f('pemail', 'Planner Email', d.pemail, 'email')}${f('paddr', 'Planner Address', d.paddr)}
-  <div class="sect">Key Contacts · Day-Of</div>
+  <div class="sect">Day-Of Contact</div>
   ${f('doc', 'Day-Of Contact', d.doc)}${f('dphone', 'Day-Of Phone', d.dphone, 'tel')}${f('demail', 'Day-Of Email', d.demail, 'email')}${f('daddr', 'Day-Of Address', d.daddr)}
-  <div class="note" style="margin-top:-6px">Blank email or address? The app fills them from your guest list or vendors when the name matches.</div>
-  <button class="btn plum" data-act="savesettings">Save Changes</button>
-  ${partyHTML()}
-  <div class="sect">Smart Steps</div>
-  <div class="autos">${AUTOS.map(a => sw('auto', a)).join('')}</div>
-  <div class="sect">Help</div>
-  <div class="steps"><button data-act="help-play"><span class="n">${I.play.replace('<svg', '<svg width="12" height="12"')}</span><span class="tx"><b>Replay the App Tour</b><span>Narrated video · 3:08</span></span><span class="go">Play</span></button><button data-act="help"><span class="n">?</span><span class="tx"><b>Info Center</b><span>Starter Steps and Common Questions</span></span><span class="go">Open</span></button></div>
-  <div class="sect">Reminders</div>
-  <div class="note" style="margin-top:-4px">Put every upcoming task, payment and wedding-day time on your phone's calendar, with alerts. Payments remind you three days early. Run it again after big changes.</div>
-  <button class="btn alt" data-act="ics">${I.cal} Add Dates to My Calendar</button>
-  <div class="sect">Contact Windows</div>
-  <div class="note" style="margin-top:-4px">Choose when people can be reached. Open anyone's card and tap <b style="color:var(--ink)">Contact Window</b>. ${Object.keys(S.reach || {}).length ? `Set for ${Object.entries(S.reach).map(([n, r]) => `<b style="color:var(--ink)">${esc(n.replace(/\b\w/g, x => x.toUpperCase()))}</b> (${reachLabel(r)})`).join(', ')}.` : 'Nobody has one yet.'}</div>
-  <button class="btn alt" data-act="quietday">${I.moon} Keep the Bride and Groom Off-Limits on the Wedding Day</button>
-  <div class="sect">Your Data and Excel</div>
-  <div class="note" style="margin-top:-4px">${CLOUD.wid ? 'Your plan is shared with your wedding party and saved online. ' : 'Your plan lives only on this phone. '}${S.lastExport ? `Last Excel copy: <b style="color:var(--ink)">${fmtD(S.lastExport)}</b>.` : '<b style="color:var(--ink)">No Excel copy yet.</b>'} Download an Excel copy now and then as a backup or to send your fiancé, and import a workbook to bring everything in.</div>
+  <div class="note" style="margin-top:-6px">Blank email or address? The app fills them from your guest list or vendors when the name matches.</div>${save}`;
+  else if (k === 'party') body = partyHTML();
+  else if (k === 'account') body = CLOUD.wid && CLOUD.user ? `<div class="kv who"><div><span class="whoname"><b>${esc(CLOUD.me ? CLOUD.me.name : '')}</b><small>${esc(CLOUD.user.email)}</small></span><b class="whoacc">${CLOUD.me ? esc(ROLE(CLOUD.me.role)) : ''}</b></div></div>
+  <div class="note">Your name and role show to everyone in this wedding. Your password is never shown to anyone.</div>
+  <div class="sharegrid"><button class="btn alt" data-act="myrole">Change My Role</button><button class="btn alt" data-act="mypw">Change Password</button></div>
+  <button class="btn alt sm" data-act="signout">Sign Out</button>` : '<div class="note">Not signed in. Your plan is saved on this phone.</div>';
+  else if (k === 'reach') body = `<div class="lead">Choose when people can be reached.</div><div class="note" style="margin-top:-4px">Open anyone's card and tap <b style="color:var(--ink)">Contact Window</b>. Outside their window, the Call, Text and Email buttons pause and point to the planner or day-of contact instead. ${Object.keys(S.reach || {}).length ? `Set for ${Object.entries(S.reach).map(([n, r]) => `<b style="color:var(--ink)">${esc(n.replace(/\b\w/g, x => x.toUpperCase()))}</b> (${reachLabel(r)})`).join(', ')}.` : 'Nobody has one yet.'}</div>
+  <button class="btn alt" data-act="quietday">${I.moon} Keep the Bride and Groom Off-Limits on the Wedding Day</button>`;
+  else if (k === 'auto') body = `<div class="lead">Small automations that save you typing. Tasks made this way show an Auto tag.</div><div class="autos">${AUTOS.map(a => sw('auto', a)).join('')}</div>`;
+  else if (k === 'remind') body = `<div class="lead">Put every upcoming task, payment and wedding-day time on your phone's calendar, with alerts.</div>
+  <div class="note" style="margin-top:-4px">Payments remind you three days early and tasks on the day. Run it again after big changes. Your calendar app asks before adding anything.</div>
+  <button class="btn plum" data-act="ics">${I.cal} Add Dates to My Calendar</button>`;
+  else if (k === 'data') body = `<div class="note">${CLOUD.wid ? 'Your plan is shared with your wedding party and saved online. ' : 'Your plan lives only on this phone. '}${S.lastExport ? `Last Excel copy: <b style="color:var(--ink)">${fmtD(S.lastExport)}</b>.` : '<b style="color:var(--ink)">No Excel copy yet.</b>'} Download an Excel copy now and then as a backup or to send your fiancé, and import a workbook to bring everything in. Vendor logins are never put in the file.</div>
   <div class="sharegrid"><label class="btn plum" style="cursor:pointer">${I.xlup} Import from Excel<input type="file" id="xlfile" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden></label><button class="btn alt" data-act="xlexport">${I.xldown} Download Excel</button></div>
-  ${CLOUD.wid ? '' : `<div class="sharegrid"><button class="btn alt sm" data-act="blank">${I.plus} Start My Own Wedding</button><button class="btn alt sm" data-act="reset">${I.reset} Reload Example</button></div>
-  <div class="note">Start my own wedding clears the example so you can enter yours. Download Excel first if you want a copy.</div>`}
-  <div class="sect">Privacy</div>
-  <div class="kv legal"><div><button class="link" data-legal="privacy">Privacy Policy</button></div></div>`);
+  ${CLOUD.wid ? '' : `<div class="sect">Start Over</div><div class="sharegrid"><button class="btn alt sm" data-act="blank">${I.plus} Start My Own Wedding</button><button class="btn alt sm" data-act="reset">${I.reset} Reload Example</button></div>
+  <div class="note">Start my own wedding clears the example so you can enter yours. Download Excel first if you want a copy.</div>`}`;
+  else if (k === 'appver') { const st = VER.checking ? 'Checking for a newer version…' : VER.state === 'new' ? `<b style="color:var(--ink)">A newer version is ready.</b> Tap Update App.` : VER.state === 'same' ? 'You have the newest version.' : VER.state === 'off' ? 'Couldn’t check right now. You may be offline.' : '';
+    body = `<div class="card"><div><b>The Wedding Desk</b><div class="note">Version ${APP_VER}${st ? ' · ' + st : ''}</div></div><button class="btn plum" data-act="updateapp">${I.refresh} Update App</button></div>
+  <div class="note">${STANDALONE ? 'Tip: pull down from the top of any page to check for changes and updates.' : 'Tip: on a phone, add the app to your Home Screen. Then pull down from the top of any page to refresh.'}</div>
+  <div class="sect">What’s New</div>
+  ${WHATS_NEW.map(([dt, items]) => `<div class="card"><b>${esc(longD(dt))}</b><ul class="chg">${items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}`; }
+  sheet(`<h4>${SET_TITLES[k] || 'Settings'}</h4>${body}`);
+  if (k === 'appver' && !VER.checking && !VER.state) checkVer();
   if (focusId) { const el = document.getElementById(focusId); if (el) { el.scrollIntoView({ block: 'center' }); el.focus({ preventScroll: true }); } }
 }
 function saveSettings() {
-  const v = id => document.getElementById('st-' + id).value.trim(), d = S.details;
-  if (!v('p1') || !v('wd')) return toast('Add at least one name and the wedding date');
-  d.couple = v('p2') ? `${v('p1')} & ${v('p2')}` : v('p1'); d.wd = v('wd'); d.time = v('time'); d.venue = v('venue'); d.city = v('city'); d.eng = v('eng'); d.target = +v('target') || d.target;
-  d.planner = v('planner'); d.pphone = v('pphone'); d.doc = v('doc'); d.dphone = v('dphone');
-  for (const k of ['street', 'rsvpBy', 'meals', 'rsvpLink', 'pemail', 'paddr', 'demail', 'daddr']) d[k] = v(k);
+  const el = id => document.getElementById('st-' + id), d = S.details, v = id => el(id).value.trim();
+  if (el('p1')) {
+    if (!v('p1') || !v('wd')) return toast('Add at least one name and the wedding date');
+    d.couple = v('p2') ? `${v('p1')} & ${v('p2')}` : v('p1'); d.wd = v('wd'); d.target = +v('target') || d.target;
+  }
+  for (const k of ['time', 'venue', 'city', 'eng', 'planner', 'pphone', 'doc', 'dphone', 'street', 'rsvpBy', 'meals', 'rsvpLink', 'pemail', 'paddr', 'demail', 'daddr']) if (el(k)) d[k] = v(k);
   if (d.rsvpLink && !/^https?:\/\//i.test(d.rsvpLink)) d.rsvpLink = 'https://' + d.rsvpLink;
-  save(); render(); toast('Settings saved');
+  save(); render(); sheetBack(); toast('Settings saved');
 }
+
+/* ---------- app version, updates and pull to refresh ---------- */
+const APP_VER = '__APPVER__';
+const STANDALONE = !!(navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches));
+const WHATS_NEW = [
+  ['2026-12-12', ['Help Center: step-by-step guides with pictures, and a search box to find one fast', 'Search sits at the top right of every page, and now finds decisions, songs, photo shots, hotels, rides, rentals, packing, risks, budget lines and help guides too', 'Settings is split into sections: Wedding Details, RSVPs, Key Contacts, Who Can See This Plan, Smart Steps, Excel and more', 'Pull down from the top of a page in the Home Screen app to bring in the latest changes', 'App Version page with Update App and this list of changes']],
+  ['2026-12-11', ['New narrated tour with chapters for creating your account, planning together and using a computer']],
+  ['2026-12-10', ['Computer layout: a sidebar, a wider page and two columns of cards', 'Works without a connection once you have signed in on a phone; changes sync when you are back online', 'Change Password in Settings']],
+  ['2026-12-08', ['Accounts with a name, email and password, with no emails sent', 'Invite your fiancé, family or planner with a code, and choose what each person can do']]
+];
+const VER = { checking: false, state: '' };
+async function checkVer() {
+  VER.checking = true; VER.state = ''; if (SH_CUR && SH_CUR.fn === 'setPage') setPage('appver');
+  if (!/^https?:/.test(location.protocol)) { VER.checking = false; VER.state = 'off'; if (SH_CUR && SH_CUR.fn === 'setPage' && SH_CUR.args[0] === 'appver' && document.querySelector('.sheet')) setPage('appver'); return; }
+  try { const t = await (await fetch('sw.js?check=' + Date.now(), { cache: 'no-store' })).text(); const n = (/wedding-desk-v(\d+)/.exec(t) || [])[1]; VER.state = !n ? 'off' : +n > +APP_VER ? 'new' : 'same'; } catch (e) { VER.state = 'off'; }
+  VER.checking = false; if (SH_CUR && SH_CUR.fn === 'setPage' && SH_CUR.args[0] === 'appver' && document.querySelector('.sheet')) setPage('appver');
+}
+async function updateApp() {
+  toast('Updating…');
+  try {
+    if (CLOUD.pending) await Promise.race([cloudPush(), new Promise(ok => setTimeout(ok, 4000))]);
+    if ('serviceWorker' in navigator) { const r = await navigator.serviceWorker.getRegistration(); if (r) await Promise.race([r.update(), new Promise(ok => setTimeout(ok, 4000))]); }
+    if (window.caches && navigator.onLine !== false) { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); }
+  } catch (e) { /* reload anyway */ }
+  location.reload();
+}
+/* Pull down from the top of a page: bring in the latest changes and check for a new version.
+   Only in the Home Screen app, because the browser already has its own pull to refresh. */
+async function pullRefresh() {
+  if (navigator.onLine === false) return toast('You’re offline. Your plan is still saved here.');
+  try { if ('serviceWorker' in navigator) { const r = await navigator.serviceWorker.getRegistration(); if (r) r.update(); } } catch (e) {}
+  if (CLOUD.wid && !CLOUD.offline) { if (CLOUD.pending) await cloudPush(); await cloudPull(); await cloudMembers(); render(); return toast('Up to date'); }
+  if (CLOUD.offline) return cloudResume();
+  render(); toast('Up to date');
+}
+(function pullToRefresh() {
+  if (!STANDALONE || !('ontouchstart' in window)) return;
+  let y0 = null, pull = 0, ind = null, busy = false;
+  const show = d => {
+    if (!ind) { ind = document.createElement('div'); ind.className = 'ptr'; ind.innerHTML = I.refresh; document.body.appendChild(ind); }
+    ind.style.transform = `translate(-50%, ${Math.min(d, 90) - 50}px) rotate(${d * 3}deg)`; ind.classList.toggle('go', d > 80);
+  };
+  const hide = () => { if (ind) { ind.remove(); ind = null; } };
+  document.addEventListener('touchstart', e => { y0 = (!busy && window.scrollY <= 0 && !layer.innerHTML && !document.querySelector('.cfm,.hzoom') && !e.target.closest('input,textarea,select,video,#gate')) ? e.touches[0].clientY : null; pull = 0; }, { passive: true });
+  document.addEventListener('touchmove', e => { if (y0 === null) return; pull = (e.touches[0].clientY - y0) * 0.5; if (pull > 5 && window.scrollY <= 0) show(pull); else hide(); }, { passive: true });
+  document.addEventListener('touchend', async () => { if (y0 === null) return; y0 = null; if (pull <= 80) return hide(); show(90); ind.classList.add('spin'); busy = true; try { await pullRefresh(); } finally { busy = false; hide(); } }, { passive: true });
+})();
+
+/* ---------- Help Center ---------- */
+const HELP = __HELP__;
+const HELP_IMGS = __HELPIMGS__;
+const helpImg = n => HELP_IMGS[n] || `help/img/${n}.webp?v=${APP_VER}`;
+const helpText = g => (g.t + ' ' + g.s + ' ' + g.intro + ' ' + g.steps.map(x => x[0] + ' ' + x[1]).join(' ') + ' ' + (g.tips || []).join(' ')).replace(/<[^>]+>/g, '');
+const helpRow = k => { const g = HELP.guides[k]; return `<button class="row hrow" data-act="helpguide" data-k="${k}" data-find="${esc(helpText(g).toLowerCase())}"><span class="sic">${I.book}</span><div class="main"><div class="t">${esc(g.t)}</div><div class="m">${esc(g.s)}</div></div><span class="chev">${I.chev}</span></button>`; };
 function helpSheet(play) {
   stopVideo();
   const steps = [['Check Your Wedding Details', 'Date, venue and countdown on Home', 'home', ''], ['Add Your Guests', 'Name, phone, email and address so you can reach them', 'guests', 'list'], ['Set Your Budget', 'See where the money goes by group', 'money', 'budget'], ['Line Up Your Vendors', 'Track each one from first call to booked', 'vendors', 'vendors'], ['Work Through Your Decisions', 'Each answer turns into a task for you', 'plan', 'questions']];
-  const autos = AUTOS; void [['q', 'Decisions to Tasks', 'When a question is marked Decided, its next step becomes a task.'], ['vendor', 'Deposit Reminders', 'When a vendor\'s contract is signed, a "pay the deposit" task is added, due in a week.'], ['gift', 'Thank-You Reminders', 'When a gift is logged, a thank-you note task is added.'], ['thanks', 'Auto Check-Off', 'When you mark a thank-you as sent, its task is checked off.']];
-  sheet(`<h4>Info Center</h4>
+  sheet(`<h4>Help Center</h4>
+  <div class="lead">Step-by-step guides with pictures for every part of the app. New here? Watch the tour, then follow the starter steps.</div>
+  <label class="search">${I.search}<input id="helpq" type="search" placeholder="Search guides, like seating" autocomplete="off" aria-label="Search the guides"></label>
+  <div class="hgrps">${HELP.groups.map(gr => `<div class="hgrp"><div class="sect">${esc(gr.t)}</div><section class="card flush setcard">${gr.ids.filter(k => HELP.guides[k]).map(helpRow).join('')}</section></div>`).join('')}
+  <div class="empty hnone" hidden>No guides match that. Try a shorter word, or look in Common Questions below.</div></div>
+  <div class="sect">App Tour</div>
   <div class="vwrap"><video id="tourv" src="tour.mp4?v=2" poster="tour-poster.jpg" controls playsinline preload="metadata" aria-label="Screen recording tour of the app"></video></div>
   <div class="note" style="margin-top:-6px">A narrated tour of the app with real wedding data (3:08). Turn your sound on, and tap a chapter to jump to it.</div>
   <div class="opts">${CHAPTERS.map(c => `<button class="chip" data-act="vchap" data-t="${c.t}" aria-pressed="false">${c.label}</button>`).join('')}</div>
@@ -1752,8 +1894,36 @@ function helpSheet(play) {
   <div class="steps">${steps.map(([a, b, tab, sub], k) => `<button data-act="hgo" data-tab="${tab}" data-sub="${sub}"><span class="n">${k + 1}</span><span class="tx"><b>${a}</b><span>${b}</span></span><span class="go">Go</span></button>`).join('')}</div>
   <div class="sect">Common Questions</div>
   <div class="faq">${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(typeof a === 'function' ? a() : a)}</p></details>`).join('')}</div>
-  <button class="btn alt sm" data-act="settings">${I.gear} Settings: wedding details, smart steps and more</button>`);
+  <button class="btn alt sm" data-act="settings">${I.gear} Settings</button>`);
   wireVideo(play);
+  if (play) document.querySelector('.sheet .vwrap')?.scrollIntoView({ block: 'start' });
+}
+function helpFilter(q) {
+  const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean), root = document.querySelector('.sheet'); if (!root) return;
+  root.querySelectorAll('.hgrp').forEach(gr => { let any = false; gr.querySelectorAll('.hrow').forEach(r => { const hit = words.every(w => r.dataset.find.includes(w)); r.hidden = !hit; any = any || hit; }); gr.hidden = !any; });
+  const none = root.querySelector('.hnone'); if (none) none.hidden = [...root.querySelectorAll('.hrow')].some(r => !r.hidden);
+}
+function helpGuide(k) {
+  const g = HELP.guides[k]; if (!g) return;
+  stopVideo(); const n = g.steps.length;
+  sheet(`<h4>${esc(g.t)}</h4>
+  <div class="lead">${g.intro}</div>
+  <ol class="hsteps">${g.steps.map(([t, d, img], i) => `<li class="hstep${img ? '' : ' noimg'}">
+    <div class="htx"><div class="hnum">${n > 1 ? `<span>${i + 1}</span>` : ''}<b>${esc(t)}</b></div><p>${d}</p></div>
+    ${img ? `<button type="button" class="himg" data-act="helpzoom" data-src="${esc(helpImg(img))}" aria-label="See the picture for ${esc(t)} full size"><img src="${esc(helpImg(img))}" alt="" loading="lazy" decoding="async"></button>` : ''}
+  </li>`).join('')}</ol>
+  ${(g.tips || []).length ? `<div class="card htips"><b>Good to Know</b><ul>${g.tips.map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}
+  ${(g.see || []).length ? `<div class="sect">Related Guides</div><section class="card flush setcard">${g.see.filter(x => HELP.guides[x]).map(helpRow).join('')}</section>` : ''}
+  ${g.go ? `<button class="btn plum" data-act="hgo" data-tab="${g.go[0]}" data-sub="${g.go[1] || ''}">${esc(g.go[2])}</button>` : ''}`);
+}
+function helpZoom(src) {
+  if (!src) return;
+  const z = document.createElement('div'); z.className = 'hzoom'; z.setAttribute('role', 'dialog'); z.setAttribute('aria-label', 'Picture. Tap to close.');
+  z.innerHTML = `<img src="${esc(src)}" alt=""><button type="button" class="iconbtn" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
+  const shut = () => { z.remove(); document.removeEventListener('keydown', key, true); };
+  const key = e => { if (e.key === 'Escape') { e.stopPropagation(); shut(); } };
+  z.addEventListener('click', e => { e.stopPropagation(); shut(); });
+  document.addEventListener('keydown', key, true); document.body.appendChild(z); z.querySelector('button').focus();
 }
 
 /* ---------- add task / guest ---------- */
@@ -2131,7 +2301,11 @@ document.addEventListener('click', e => {
   if (ds.act === 'blank') return confirmBox('Start Your Own Wedding?', 'This clears the example wedding: every task, guest, payment, vendor and detail. You can reload the example later from Settings.', 'Clear and Start', startFresh);
   if (ds.act === 'reset') return confirmBox('Reload the Example?', 'Everything you have entered is replaced with the example wedding. This can’t be undone.', 'Reload', () => { S = freshState(); S.seenWelcome = true; save(); closeSheet(); toast('Example data restored'); render(); });
   if (ds.act === 'help') return helpSheet(false);
-  if (ds.act === 'settings') return settingsSheet();
+  if (ds.act === 'settings') return ds.k ? setPage(ds.k) : settingsSheet();
+  if (ds.act === 'setpg') return setPage(ds.k);
+  if (ds.act === 'updateapp') return updateApp();
+  if (ds.act === 'helpguide') return helpGuide(ds.k);
+  if (ds.act === 'helpzoom') return helpZoom(ds.src);
   if (ds.act === 'xlexport') return exportExcel();
   if (ds.act === 'reach') return reachSheet(ds.ck);
   if (ds.act === 'reachmode') { UI.reachDraft.mode = ds.v; if (ds.v === 'hours') { UI.reachDraft.from = UI.reachDraft.from || '09:00'; UI.reachDraft.to = UI.reachDraft.to || '19:00'; } return drawReach(); }
@@ -2197,7 +2371,7 @@ document.addEventListener('change', e => {
   if (!ds.edit) return;
   const p = S.people[+ds.edit]; p[ds.field] = ds.field === 'Table' ? (t.value ? +t.value : '') : t.value; guestChanged(p, ds.field); save(); render(); if (ds.field === 'Table' && t.classList.contains('tsel')) toast(t.value ? `${p.Name.split(' ')[0]} → Table ${t.value}` : `${p.Name.split(' ')[0]} unseated`);
 });
-document.addEventListener('input', e => { if (e.target.id === 'gs') return searchResults(e.target.value); if (e.target.id === 'vf-tip') return; if (e.target.id === 'q') { UI.q = e.target.value; const pos = e.target.selectionStart; render(); const q = document.getElementById('q'); q.focus(); q.setSelectionRange(pos, pos); } });
+document.addEventListener('input', e => { if (e.target.id === 'gs') return searchResults(e.target.value); if (e.target.id === 'helpq') return helpFilter(e.target.value); if (e.target.id === 'vf-tip') return; if (e.target.id === 'q') { UI.q = e.target.value; const pos = e.target.selectionStart; render(); const q = document.getElementById('q'); q.focus(); q.setSelectionRange(pos, pos); } });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') return closeSheet();
   if (e.key === 'Enter' && e.target.matches && e.target.matches('.sheet input:not([type=file])') && !e.isComposing) { const b = e.target.closest('.sheet').querySelector('.btn.plum[data-act^="save"]'); if (b) { e.preventDefault(); e.target.blur(); b.click(); } }
@@ -2295,7 +2469,7 @@ async function cloudMembers() {
   CLOUD.members = data || []; const me = CLOUD.members.find(m => m.user_id === CLOUD.user.id); if (me) { CLOUD.me = me; S.role = me.role; }
   CLOUD.invites = [];
   if (CLOUD.me && CLOUD.me.access === 'owner') { const { data: iv } = await CLOUD.sb.from('invites').select('code,access,created_at,expires_at').eq('wedding_id', CLOUD.wid).is('used_by', null).gt('expires_at', new Date().toISOString()).order('created_at'); CLOUD.invites = iv || []; }
-  if (SH_CUR && SH_CUR.fn === 'settingsSheet' && document.querySelector('.sheet')) settingsSheet();
+  if (SH_CUR && document.querySelector('.sheet')) { if (SH_CUR.fn === 'settingsSheet') settingsSheet(); else if (SH_CUR.fn === 'setPage' && SH_CUR.args[0] === 'party') setPage('party'); }
 }
 async function cloudEnter(m, quiet) {
   const { data: row, error } = await CLOUD.sb.from('wedding_state').select('*').eq('wedding_id', m.wedding_id).single();
@@ -2452,8 +2626,7 @@ function partyHTML() {
   return `${head(CLOUD.members.length)}
   <div class="note" style="margin-top:-4px">Signed in as <b style="color:var(--ink)">${esc(CLOUD.me.name)}</b> · ${esc(CLOUD.user.email)}. Everyone below sees the same plan, and changes save for everyone automatically.${owner ? ' Tap a person to change what they can do or remove them.' : ''}</div>
   <div class="kv who">${rows}</div>${pend}
-  <div class="sharegrid">${owner ? `<button class="btn plum" data-act="invite">${I.plus} Invite Someone</button>` : ''}<button class="btn alt" data-act="myrole">Change My Role</button></div>
-  <div class="sharegrid"><button class="btn alt sm" data-act="mypw">Change Password</button><button class="btn alt sm" data-act="signout">Sign Out</button></div>`;
+  <div class="sharegrid">${owner ? `<button class="btn plum" data-act="invite">${I.plus} Invite Someone</button>` : ''}<button class="btn alt" data-act="myrole">Change My Role</button></div>`;
 }
 function inviteSheet(access) {
   UI.invAccess = access || UI.invAccess || 'editor';
@@ -2511,6 +2684,6 @@ async function cloudAct(ds) {
 }
 
 /* let each sheet opener record itself so Back can reopen it */
-for (const n of ["legalSheet", "inviteSheet", "memberSheet", "myRoleSheet", "myPassSheet", "rowForm", "tableSheet", "searchSheet", "callSheet", "dndSheet", "reachSheet", "contactSheet", "mapSheet", "composeSheet", "repliesSheet", "guestSheet", "guestForm", "vendorSheet", "vendorForm", "taskForm", "payForm", "settingsSheet", "helpSheet", "shareSheet", "importSheet"]) { const f = window[n]; if (typeof f !== 'function') continue; window[n] = function (...args) { SH_OPEN = (SH_OPEN && SH_OPEN.back && SH_OPEN.fn === n) ? SH_OPEN : { fn: n, args }; return f.apply(this, args); }; }
+for (const n of ["legalSheet", "inviteSheet", "memberSheet", "myRoleSheet", "myPassSheet", "rowForm", "tableSheet", "searchSheet", "callSheet", "dndSheet", "reachSheet", "contactSheet", "mapSheet", "composeSheet", "repliesSheet", "guestSheet", "guestForm", "vendorSheet", "vendorForm", "taskForm", "payForm", "settingsSheet", "setPage", "helpSheet", "helpGuide", "shareSheet", "importSheet"]) { const f = window[n]; if (typeof f !== 'function') continue; window[n] = function (...args) { SH_OPEN = (SH_OPEN && SH_OPEN.back && SH_OPEN.fn === n) ? SH_OPEN : { fn: n, args }; return f.apply(this, args); }; }
 cloudInit();
 </script>

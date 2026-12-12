@@ -22,7 +22,7 @@ ok('back online',await p.evaluate(()=>CLOUD.offline===false&&CLOUD.pending===fal
 ok('server kept offline task',db.state[0].data.tasks.some(t=>t.Task==='Offline task'));ok('server kept other person\'s guest',db.state[0].data.people.some(g=>g.Name==='Server Guest'));
 ok('phone shows both',await p.evaluate(()=>S.tasks.some(t=>t.Task==='Offline task')&&S.people.some(g=>g.Name==='Server Guest')));
 // change password sheet
-await p.evaluate(()=>settingsSheet());await W(300);await p.click('[data-act=mypw]');await W(200);await p.fill('#np-1','newpassword1');await p.fill('#np-2','nope');await p.click('[data-act=savepw]');await W(200);
+await p.evaluate(()=>setPage('account'));await W(300);await p.click('[data-act=mypw]');await W(200);await p.fill('#np-1','newpassword1');await p.fill('#np-2','nope');await p.click('[data-act=savepw]');await W(200);
 ok('mismatch caught',/match/.test(await p.textContent('.sheet')));await p.fill('#np-1','newpassword1');await p.fill('#np-2','newpassword1');await p.click('[data-act=savepw]');await W(300);ok('password changed toast',/Password changed/.test(await p.textContent('.toast').catch(()=>'')));
 // normal reopen does not create phantom changes
 const v0=db.state[0].version;await p.reload();await W(2500);ok('clean reopen makes no extra save',db.state[0].version===v0,'v'+v0+' -> v'+db.state[0].version);

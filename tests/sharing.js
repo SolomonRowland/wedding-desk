@@ -13,7 +13,7 @@ log('bride gate gone',await B.locator('#gate').count()===0,'state v',db.state[0]
 await B.evaluate(()=>{S.details.couple='Claire & Daniel';S.tasks.push({Task:'Book florist',Owner:'Bride',Status:'Not Started','Due Date':'2026-12-01'});S.vendors.push({Company:'Bloom Co',Category:'Florist',Login:'claire',Password:'s3cret','Vendor Status':'Researching'});save();render()});await W(1800);
 log('db v',db.state[0].version,'task',db.state[0].data.tasks.map(t=>t.Task),'vendor creds in db',JSON.stringify(db.state[0].data.vendors[0]));
 // invites
-await B.evaluate(()=>settingsSheet());await W(300);await B.screenshot({path:__dirname+'/../build/sharing-4-settings.png'});await B.evaluate(()=>{document.querySelector('[data-act=invite]').scrollIntoView()});await B.screenshot({path:__dirname+'/../build/sharing-4b-party.png'});
+await B.evaluate(()=>setPage('party'));await W(300);await B.screenshot({path:__dirname+'/../build/sharing-4-settings.png'});await B.evaluate(()=>{document.querySelector('[data-act=invite]').scrollIntoView()});await B.screenshot({path:__dirname+'/../build/sharing-4b-party.png'});
 await B.click('[data-act=invite]');await W(200);await B.click('[data-act=invacc][data-v=owner]');await W(100);await B.click('[data-act=invmake]');await W(400);const gcode=await B.textContent('.invcode');await B.screenshot({path:__dirname+'/../build/sharing-5-code.png'});
 const mk=async acc=>{await B.evaluate(()=>closeSheet());await B.evaluate(()=>inviteSheet());await B.click(`[data-act=invacc][data-v=${acc}]`);await B.click('[data-act=invmake]');await W(300);return B.textContent('.invcode')};
 const ecode=await mk('editor'),vcode=await mk('viewer');await B.evaluate(()=>closeSheet());log('codes',gcode,ecode,vcode);
@@ -26,6 +26,10 @@ log('coord can override DND',await C.evaluate(()=>CAN_OVERRIDE()),'bride can',aw
 await C.evaluate(()=>{S.tasks.push({Task:'Confirm DJ timeline',Owner:'Wedding Planner',Status:'Not Started','Due Date':'2026-12-05'});save()});await W(2200);
 log('bride sees coord task live',await B.evaluate(()=>S.tasks.some(t=>t.Task==='Confirm DJ timeline')),'bride keeps own pw',await B.evaluate(()=>S.vendors.find(v=>v.Company==='Bloom Co').Password));
 await B.screenshot({path:__dirname+'/../build/sharing-6-live.png'});
+// pull to refresh: brings in the latest and keeps a change made just before it
+await G.evaluate(async()=>{S.details.dphone='555-0100';save();await pullRefresh()});await W(600);
+log('pull refresh: groom sees coord task',await G.evaluate(()=>S.tasks.some(t=>t.Task==='Confirm DJ timeline')),'keeps own edit',await G.evaluate(()=>S.details.dphone),'toast',await G.evaluate(()=>document.querySelector('.toast')?.textContent));
+await W(2500);log('bride gets groom edit',await B.evaluate(()=>S.details.dphone));
 // simultaneous edits: bride and groom change different things
 await B.evaluate(()=>{S.details.venue='Willow Creek';save()});await G.evaluate(()=>{S.people.push({Name:'Aunt May',RSVP:'Invited'});save()});await W(4000);
 log('after concurrent edits db has venue',db.state[0].data.details.venue,'and aunt',db.state[0].data.people.some(p=>p.Name==='Aunt May'),'bride sees aunt',await B.evaluate(()=>S.people.some(p=>p.Name==='Aunt May')),'groom sees venue',await G.evaluate(()=>S.details.venue));
@@ -35,7 +39,7 @@ const vb=db.state[0].version;await M.evaluate(()=>{S.tasks.push({Task:'HACK'});s
 // viewer tries bride role
 await M.evaluate(()=>myRoleSheet());await W(200);log('viewer role choices include bride?',await M.locator('[data-act=setrole][data-v=bride]').count());
 // members list in bride settings
-await B.evaluate(()=>settingsSheet());await W(300);await B.evaluate(()=>document.querySelector('[data-act=invite]').scrollIntoView({block:'center'}));await W(200);await B.screenshot({path:__dirname+'/../build/sharing-7-party.png'});
+await B.evaluate(()=>setPage('party'));await W(300);await B.evaluate(()=>document.querySelector('[data-act=invite]').scrollIntoView({block:'center'}));await W(200);await B.screenshot({path:__dirname+'/../build/sharing-7-party.png'});
 log('members',db.members.map(m=>m.name+':'+m.role+':'+m.access).join(', '));
 // sign out
 await G.evaluate(()=>cloudSignOut());await W(1000);log('groom signed out shows gate',await G.locator('#g-email').count());

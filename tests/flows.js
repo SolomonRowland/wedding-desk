@@ -39,9 +39,9 @@ await q(qi=>{UI.openQ=qi;UI.qf='all';render()},qi);const qs=await p.$(`select[da
 await q(()=>searchSheet());await p.fill('.sheet input','Willow');await W(200);ok('search finds venue',await q(()=>document.querySelectorAll('.sheet .row').length>0));await q(()=>closeSheet());
 // Excel export -> import (replace) round trip
 await q(()=>{window.__snap=JSON.parse(JSON.stringify(S))});const before=await q(()=>JSON.stringify({t:S.tasks.length,p:S.people.length,v:S.vendors.length,b:S.budget.length,pay:S.payments.length,q:S.questions.length,wd:S.details.wd,c:S.details.couple}));
-await q(()=>settingsSheet());await W(200);const [dl]=await Promise.all([p.waitForEvent('download',{timeout:20000}).catch(()=>null),p.click('[data-act=xlexport]')]);
+await q(()=>setPage('data'));await W(200);const [dl]=await Promise.all([p.waitForEvent('download',{timeout:20000}).catch(()=>null),p.click('[data-act=xlexport]')]);
 if(dl){const path=__dirname+'/../build/flows-export.xlsx';await dl.saveAs(path);ok('excel download',true,dl.suggestedFilename());
-  await q(()=>startFresh());await W(200);await q(()=>settingsSheet());await W(200);await p.setInputFiles('#xlfile',path);await W(1500);
+  await q(()=>startFresh());await W(200);await q(()=>setPage('data'));await W(200);await p.setInputFiles('#xlfile',path);await W(1500);
   const rep=await p.$('.sheet [data-act="impmode"][data-v="replace"]');if(rep){await rep.click();await W(150)}
   const go2=await p.$('.sheet [data-act="impgo"]');if(go2){await go2.click();await W(300);const cf=await p.$('[data-cfm="1"]');if(cf){await cf.click();}await W(1000)}
   const after=await q(()=>JSON.stringify({t:S.tasks.length,p:S.people.length,v:S.vendors.length,b:S.budget.length,pay:S.payments.length,q:S.questions.length,wd:S.details.wd,c:S.details.couple}));
@@ -49,7 +49,7 @@ if(dl){const path=__dirname+'/../build/flows-export.xlsx';await dl.saveAs(path);
   const diffs=await q(()=>{const o=[];const A=window.__snap;for(const k of LIST_KEYS){(A[k]||[]).forEach((r,i)=>{const r2=(S[k]||[])[i]||{};for(const c of Object.keys(r)){if(['rsvpAsked','auto','_id'].includes(c))continue;const a=r[c]==null?'':String(r[c]).trim(),b=r2[c]==null?'':String(r2[c]).trim();if(a!==b&&!(+a===+b&&a!==''))o.push(k+'['+i+'].'+c+': '+JSON.stringify(a).slice(0,40)+' -> '+JSON.stringify(b).slice(0,40))}})}for(const c of Object.keys(A.details)){const a=String(A.details[c]??''),b=String(S.details[c]??'');if(a!==b)o.push('details.'+c+': '+a.slice(0,30)+' -> '+b.slice(0,30))}return o});
   console.log('field diffs',diffs.length);diffs.slice(0,25).forEach(d=>console.log('   ',d))}else ok('excel download',false);
 // calendar file
-const [ics]=await Promise.all([p.waitForEvent('download',{timeout:8000}).catch(()=>null),q(()=>{document.querySelectorAll('.cfm').forEach(x=>x.parentNode.removeChild(x));closeSheet();settingsSheet()}).then(()=>W(400)).then(()=>p.click('[data-act=ics]',{force:true}))]);ok('calendar .ics download',!!ics,ics?ics.suggestedFilename():'');
+const [ics]=await Promise.all([p.waitForEvent('download',{timeout:8000}).catch(()=>null),q(()=>{document.querySelectorAll('.cfm').forEach(x=>x.parentNode.removeChild(x));closeSheet();setPage('remind')}).then(()=>W(400)).then(()=>p.click('[data-act=ics]',{force:true}))]);ok('calendar .ics download',!!ics,ics?ics.suggestedFilename():'');
 // share -> PDF for every list
 for(const kind of ['tasks','dayof','decisions','photos','music','packing','risks','guests','seating','stay','budget','payments','vendors','places','rentals']){
   await q(k=>{closeSheet();UI.shareKind=k;UI.share={scope:k==='guests'?'all':k==='vendors'?'contacts':'open',owner:'Everyone'};shareSheet()},kind);await W(100);
@@ -59,5 +59,5 @@ for(const kind of ['tasks','dayof','decisions','photos','music','packing','risks
   ok('pdf '+kind,!!d||await q(()=>!!window.__lastPdf),d?d.suggestedFilename():'(shared instead of downloaded)');}
 // start fresh then reload example
 await q(()=>startFresh());ok('start fresh empties plan',await q(()=>S.tasks.length===0&&S.people.length===0));
-await q(()=>{closeSheet();settingsSheet()});await W(150);await p.click('[data-act=reset]');await W(150);if(await p.$('[data-cfm="1"]'))await p.click('[data-cfm="1"]');await W(300);ok('reload example',await q(()=>S.tasks.length>50));
+await q(()=>{closeSheet();setPage('data')});await W(150);await p.click('[data-act=reset]');await W(150);if(await p.$('[data-cfm="1"]'))await p.click('[data-cfm="1"]');await W(300);ok('reload example',await q(()=>S.tasks.length>50));
 console.log('errs',errs);await b.close()})();
