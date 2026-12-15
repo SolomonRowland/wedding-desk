@@ -4,7 +4,7 @@
 """
 import json, os
 B = os.path.dirname(os.path.abspath(__file__)) + '/'
-UPDATED = 'November 25, 2026'
+UPDATED = 'December 15, 2026'
 # Fill these in, then rebuild. Until then they show highlighted in the app and on the pages.
 OWNER = '<mark>[Business legal name]</mark>'
 EMAIL = '<mark>[contact email]</mark>'
@@ -29,11 +29,14 @@ PRIVACY = f"""
 <p>To use the app you create an account with your name, email address and a password, and choose your role in the wedding (for example Bride, Groom or Maid of Honor). Your password is stored only in scrambled (hashed) form; we cannot read it. Your account and plan are stored with our database provider, Supabase. The app does not send you email.</p>
 <p>Only people you invite can see your plan, at the access level you give them (owner, editor or viewer). Vendor logins and passwords are removed before anything is uploaded.</p>
 
+<h3>Phone notifications</h3>
+<p>Notifications are off until you turn them on in Settings, Phone Notifications, and they are set up one phone at a time. When you turn them on we keep that phone's push address (a code from Apple, Google or your browser maker that lets us send to that phone), your time zone and which reminders you chose. The reminder text is made from your plan, such as a task name or a vendor and amount, and is delivered through your phone maker's push service. Turning notifications off or signing out deletes that phone's push address.</p>
+
 <h3>Hosting and technical data</h3>
-<p>The app is hosted on GitHub Pages. Like most web hosts, GitHub may log basic technical information such as IP addresses to keep the service running and secure. The app does not set advertising or tracking cookies.</p>
+<p>The app is hosted on GitHub Pages, and its web address (domain) is managed with Cloudflare. Like most web hosts, GitHub may log basic technical information such as IP addresses to keep the service running and secure. The app does not set advertising or tracking cookies.</p>
 
 <h3>Who we share information with</h3>
-<p>Only the service providers named above (Supabase and GitHub), and only to run the app. We may also disclose information if the law requires it. We do not sell, rent or trade personal information.</p>
+<p>Only the service providers named above (Supabase, GitHub, Cloudflare and, for notifications, your phone maker's push service), and only to run the app. We may also disclose information if the law requires it. We do not sell, rent or trade personal information.</p>
 
 <h3>Keeping and deleting your information</h3>
 <ul>

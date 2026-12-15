@@ -50,7 +50,7 @@ print('index.html', len(site), 'bytes; sign-in', 'on' if keys['url'] else 'off')
 if '--test' in sys.argv:
     _, test = page({'url': 'https://fake.supabase.co', 'key': 'fake-anon-key-for-testing-only-123'})
     write('build/site/index.html', test)
-    for name in ['lib', 'fonts', 'icons', 'help', 'manifest.webmanifest', 'sw.js', 'wedding-desk-template.xlsx', 'tour-poster.jpg']:
+    for name in ['lib', 'fonts', 'icons', 'help', 'manifest.webmanifest', 'sw.js', 'wedding-desk-template.xlsx', 'tour-poster.jpg', 'privacy.html']:
         link = os.path.join(ROOT, 'build/site', name)
         if not os.path.lexists(link): os.symlink(os.path.join(ROOT, name), link)
     print('build/site ready')

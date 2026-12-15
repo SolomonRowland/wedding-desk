@@ -647,8 +647,12 @@ body:has(#layer .scrim) { overflow: hidden; }
 .hzoom { position: fixed; inset: 0; z-index: 9999; background: rgba(40,20,24,.88); display: grid; place-items: center; padding: calc(env(safe-area-inset-top) + 16px) 12px calc(env(safe-area-inset-bottom) + 16px); cursor: zoom-out; }
 .hzoom img { max-width: min(100%, 560px); max-height: 100%; border-radius: 12px; background: #fff; object-fit: contain; }
 .hzoom .iconbtn { position: absolute; top: calc(env(safe-area-inset-top) + 12px); right: 12px; }
-.ptr { position: fixed; top: calc(env(safe-area-inset-top) + 8px); left: 50%; z-index: 60; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); color: var(--deep); box-shadow: 0 4px 14px rgba(0,0,0,.18); pointer-events: none; opacity: .7; }
-.ptr svg { width: 22px; height: 22px; } .ptr.go { opacity: 1; } .ptr.spin svg { animation: ptrspin .8s linear infinite; } @keyframes ptrspin { to { transform: rotate(360deg); } }
+.ptr { position: fixed; top: calc(env(safe-area-inset-top) + 10px); left: 50%; z-index: 60; display: grid; justify-items: center; gap: 6px; pointer-events: none; transition: opacity .1s; }
+.ptrmark { width: 46px; height: 46px; border-radius: 13px; background: #F3EBE2; color: #74283A; display: grid; place-items: center; font: 600 21px var(--display); letter-spacing: -.02em; box-shadow: 0 4px 14px rgba(116,40,58,.22); transition: transform .15s; }
+.ptr.go .ptrmark { transform: scale(1.08); } .ptr.busy .ptrmark { animation: ptrpulse 1s ease-in-out infinite; }
+.ptrword { font: 600 12.5px var(--body); color: var(--deep); background: var(--surface); padding: 4px 11px; border-radius: 99px; box-shadow: 0 2px 8px rgba(0,0,0,.08); white-space: nowrap; }
+.ptrword i { font-style: normal; animation: ptrdot 1.2s infinite; } .ptrword i:nth-child(2) { animation-delay: .2s; } .ptrword i:nth-child(3) { animation-delay: .4s; }
+@keyframes ptrdot { 0%, 20% { opacity: .15; } 40%, 100% { opacity: 1; } } @keyframes ptrpulse { 50% { transform: scale(.92); } }
 @media (min-width: 700px) { .hstep { grid-template-columns: minmax(0, 1fr) min(42%, 290px); gap: 18px; padding: 14px 16px; } }
 @media (min-width: 1024px) {
   body { padding: 0 !important; margin: 0; background: var(--petal); }
@@ -743,6 +747,7 @@ const I = {
   globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>',
   eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
   user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+  bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/></svg>',
   book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5M8 7h8M8 11h6"/></svg>',
   refresh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg>',
   lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
@@ -1692,6 +1697,66 @@ function savePay() {
   save(); closeSheet(); go('money', 'payments'); toast(`${money(amt)} ${paid ? 'payment logged' : 'payment scheduled'}`);
 }
 
+/* ---------- phone notifications (Web Push through the wd-notify function) ---------- */
+const VAPID_PUB = 'BPuukc_boHb6cevh7Beqt0pAY_u7YstAFkBdQMbffvRjiVkBe8A6dd-nLs2Gf5ZTBMoVyDgPpY2qmhDc_3L7Les';
+const PUSH_PREFS = [['morning', 'Morning Summary', 'At 8 AM: tasks and payments due today, anything overdue and the countdown.'], ['tasks', 'Task Reminders', 'Three days before a task is due.'], ['pay', 'Payment Reminders', 'A week and three days before each vendor payment.'], ['change', 'Plan Updates', 'When someone else in your wedding changes the plan. At most one every 30 minutes.']];
+const PUSH = { on: false, busy: false, err: '', checked: false };
+const pushPrefs = () => { try { return { morning: true, tasks: true, pay: true, change: true, ...JSON.parse(localStorage.getItem('wd-push-prefs') || '{}') }; } catch (e) { return { morning: true, tasks: true, pay: true, change: true }; } };
+const pushCan = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && /^https?:$/.test(location.protocol);
+const pushLabel = () => !CLOUD.wid ? 'Sign in to get reminders on this phone' : PUSH.on ? 'On for this phone' : 'Off for this phone · reminders and updates';
+async function pushCheck() {
+  try { if (pushCan() && Notification.permission === 'granted') { const r = await navigator.serviceWorker.getRegistration(); const sub = r && await r.pushManager.getSubscription(); PUSH.on = !!sub; if (sub && CLOUD.wid) pushSave(sub); } } catch (e) {}
+  PUSH.checked = true;
+}
+const b64u = s => { const p = '='.repeat((4 - s.length % 4) % 4), b = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); };
+async function pushSave(sub) {
+  let tz = 'America/New_York'; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz; } catch (e) {}
+  const j = sub.toJSON();
+  return CLOUD.sb.from('push_subs').upsert({ endpoint: j.endpoint, user_id: CLOUD.user.id, wedding_id: CLOUD.wid, sub: j, prefs: pushPrefs(), tz });
+}
+const pushRedraw = () => { if (SH_CUR && SH_CUR.fn === 'setPage' && SH_CUR.args[0] === 'push' && document.querySelector('.sheet')) setPage('push'); };
+async function pushOn() {
+  if (PUSH.busy) return; PUSH.busy = true; PUSH.err = ''; pushRedraw();
+  try {
+    const perm = await Notification.requestPermission();
+    if (perm !== 'granted') throw new Error(perm === 'denied' ? 'denied' : 'Notifications weren’t allowed. Tap Turn On again and choose Allow.');
+    const reg = await Promise.race([navigator.serviceWorker.ready, new Promise((_, no) => setTimeout(() => no(new Error('The app is still getting ready on this phone. Close it, open it again and tap Turn On.')), 8000))]);
+    const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(VAPID_PUB) });
+    const { error } = await pushSave(sub); if (error) throw new Error(/relation|does not exist|schema/i.test(error.message) ? 'Notifications aren’t set up on the server yet. Run push.sql in Supabase first.' : error.message);
+    PUSH.on = true; toast('Notifications on for this phone');
+  } catch (e) { PUSH.err = e.message === 'denied' ? 'denied' : (/fetch|network/i.test(e.message) ? 'You’re offline. Try again when you’re connected.' : e.message); }
+  PUSH.busy = false; pushRedraw();
+}
+async function pushOff() {
+  try { const r = await navigator.serviceWorker.getRegistration(), sub = r && await r.pushManager.getSubscription(); if (sub) { await CLOUD.sb.from('push_subs').delete().eq('endpoint', sub.endpoint); await sub.unsubscribe(); } } catch (e) {}
+  PUSH.on = false; pushRedraw(); toast('Notifications off for this phone');
+}
+async function pushTest() {
+  const { data, error } = await CLOUD.sb.functions.invoke('wd-notify', { body: { kind: 'test' } });
+  toast(error ? 'Couldn’t reach the notify function. Check that wd-notify is deployed.' : data && data.sent ? 'Sent. It should show up in a few seconds.' : 'Nothing sent. Turn notifications off and on again.');
+}
+function pushPref(k, el) {
+  const p = pushPrefs(); p[k] = !p[k]; try { localStorage.setItem('wd-push-prefs', JSON.stringify(p)); } catch (e) {}
+  el.setAttribute('aria-checked', p[k]);
+  if (PUSH.on) navigator.serviceWorker.getRegistration().then(r => r && r.pushManager.getSubscription()).then(sub => sub && pushSave(sub)).catch(() => {});
+}
+/* After this phone saves, let the others in the wedding know. Waits two minutes so a burst of edits is one message. */
+let PUSH_T = null;
+function pushChanged() { if (!CLOUD.wid || CLOUD.members.length < 2) return; clearTimeout(PUSH_T); PUSH_T = setTimeout(() => CLOUD.sb.functions.invoke('wd-notify', { body: { kind: 'change', wedding: CLOUD.wid } }).catch(() => {}), 120000); }
+function pushBody() {
+  const ip = IOS && !STANDALONE, p = pushPrefs();
+  if (!CLOUD.wid) return `<div class="lead">Reminders for tasks and payments, a morning summary, and a note when your partner changes the plan.</div><div class="note">Sign in with your account first. Notifications are tied to your wedding, so they need an account.</div>`;
+  if (ip) return `<div class="lead">On iPhone, notifications only work from the app on your Home Screen.</div>
+  <div class="steps"><button tabindex="-1"><span class="n">1</span><span class="tx"><b>Tap the Share button in Safari</b><span>The square with an arrow, at the bottom of the screen.</span></span></button><button tabindex="-1"><span class="n">2</span><span class="tx"><b>Tap Add to Home Screen</b><span>Scroll down the list if you don’t see it. Then tap Add.</span></span></button><button tabindex="-1"><span class="n">3</span><span class="tx"><b>Open The Wedding Desk from your Home Screen</b><span>Sign in, then come back here: Settings, Phone Notifications.</span></span></button></div>`;
+  if (!pushCan()) return `<div class="note">This browser can’t show notifications. Try Safari on iPhone (from the Home Screen), or Chrome on Android or a computer.</div>`;
+  const denied = !PUSH.on && (PUSH.err === 'denied' || ('Notification' in window && Notification.permission === 'denied'));
+  return `<div class="card"><div><b>${PUSH.on ? 'On for this phone' : 'Off for this phone'}</b><div class="note">${PUSH.on ? 'Reminders arrive between 8 AM and 9 PM your time.' : 'Turn it on to get reminders here. Each phone is set up on its own.'}</div></div>
+  ${PUSH.on ? `<div class="sharegrid"><button class="btn alt" data-act="pushtest">Send a Test</button><button class="btn alt" data-act="pushoff">Turn Off</button></div>` : `<button class="btn plum" data-act="pushon" ${PUSH.busy ? 'disabled' : ''}>${I.bell} ${PUSH.busy ? 'Turning On…' : 'Turn On Notifications'}</button>`}</div>
+  ${denied ? `<div class="note" style="color:var(--alert)">Notifications are blocked for this app. ${IOS ? 'Open the iPhone <b>Settings</b> app, tap <b>Notifications</b>, find <b>Wedding Desk</b> and turn on Allow Notifications. Then come back and tap Turn On.' : 'Click the lock or settings icon beside the address bar, set Notifications to Allow, then reload and tap Turn On.'}</div>` : PUSH.err ? `<div class="note" style="color:var(--alert)">${esc(PUSH.err)}</div>` : ''}
+  <div class="sect">What to Send</div>
+  <div class="autos">${PUSH_PREFS.map(([k, a, b]) => `<div class="autorow"><span class="tx"><b>${a}</b><span class="note">${b}</span></span><button class="switch" role="switch" aria-checked="${!!p[k]}" aria-label="${a}" data-act="pushpref" data-k="${k}"></button></div>`).join('')}</div>`;
+}
+
 /* ---------- tour and common questions ---------- */
 const CHAPTERS = [{"label": "Welcome", "t": 0}, {"label": "Create your account", "t": 15.7}, {"label": "Import from Excel", "t": 29.0}, {"label": "Home", "t": 45.8}, {"label": "Plan", "t": 56.9}, {"label": "Decisions", "t": 69.5}, {"label": "Schedule", "t": 79.3}, {"label": "Guests", "t": 87.6}, {"label": "RSVPs", "t": 104.8}, {"label": "Money", "t": 119.2}, {"label": "Vendors", "t": 129.7}, {"label": "Share or print", "t": 139.4}, {"label": "Plan together", "t": 151.3}, {"label": "On your computer", "t": 167.1}, {"label": "You’re ready", "t": 179.1}];
 function stopVideo() { const v = document.getElementById('tourv'); if (v) v.pause(); }
@@ -1728,7 +1793,6 @@ const FAQ = [
   ['Can I bring in my Excel workbook, or get my data out?', 'Yes. In Settings, open Excel and Backup, tap Import from Excel and pick your Wedding Desk workbook. You will see what was found before anything changes, and can replace or add to what is in the app. Download Excel gives you the full workbook, Dashboard and every tab, filled in from the app. It opens in Excel, Numbers or Google Sheets, and imports back here the same way.'],
 ];
 const AUTOS = [['q', 'Decisions to Tasks', 'When a question is marked Decided, its next step becomes a task.'], ['vendor', 'Deposit Reminders', 'When a vendor\'s contract is signed, a "pay the deposit" task is added, due in a week.'], ['gift', 'Thank-You Reminders', 'When a gift is logged, a thank-you note task is added.'], ['thanks', 'Auto Check-Off', 'When you mark a thank-you as sent, its task is checked off.']];
-const NOTIFY = [['tasks', 'Task Reminders', 'A nudge 3 days before a task is due.'], ['pay', 'Payment Reminders', 'A heads-up a week before each vendor payment.'], ['rsvp', 'RSVP replies', 'Hear right away when a guest responds.'], ['digest', 'Weekly Summary', 'A Monday recap of what\'s coming up.']];
 /* ---------- Settings: a menu of sections, each opening its own page ---------- */
 const setRow = (k, icon, t, m) => `<button class="row setrow" data-act="setpg" data-k="${k}"><span class="sic">${icon}</span><div class="main"><div class="t">${t}</div><div class="m">${m}</div></div><span class="chev">${I.chev}</span></button>`;
 const SET_FOCUS = { venue: ['wed', 'st-venue'], planner: ['contacts', 'st-planner'], doc: ['contacts', 'st-doc'] };
@@ -1752,6 +1816,7 @@ function settingsSheet(focusId) {
   <div class="sect">Helpers</div>
   <section class="card flush setcard">
     ${setRow('auto', I.spark, 'Smart Steps', `${autosOn} of ${AUTOS.length} on · tasks that add themselves`)}
+    ${setRow('push', I.bell, 'Phone Notifications', pushLabel())}
     ${setRow('remind', I.cal, 'Reminders and Calendar', 'Put due dates on your phone’s calendar')}
   </section>
   <div class="sect">Your Data</div>
@@ -1767,7 +1832,7 @@ function settingsSheet(focusId) {
   </section>
   ${CLOUD.wid ? `<button class="btn alt sm" data-act="signout">Sign Out</button>` : ''}`);
 }
-const SET_TITLES = { wed: 'Wedding Details', rsvp: 'RSVPs', contacts: 'Key Contacts', party: 'Who Can See This Plan', account: 'My Account', reach: 'Contact Windows', auto: 'Smart Steps', remind: 'Reminders and Calendar', data: 'Excel and Backup', appver: 'App Version' };
+const SET_TITLES = { wed: 'Wedding Details', rsvp: 'RSVPs', contacts: 'Key Contacts', party: 'Who Can See This Plan', account: 'My Account', reach: 'Contact Windows', auto: 'Smart Steps', push: 'Phone Notifications', remind: 'Reminders and Calendar', data: 'Excel and Backup', appver: 'App Version' };
 function setPage(k, focusId) {
   const d = S.details, [p1, p2] = (d.couple || '').split('&').map(x => x.trim());
   const f = (id, label, val, type = 'text', extra = '') => `<div class="field"><label for="st-${id}">${label}</label><input id="st-${id}" type="${type}" value="${esc(val)}" ${extra}></div>`;
@@ -1798,6 +1863,7 @@ function setPage(k, focusId) {
   else if (k === 'reach') body = `<div class="lead">Choose when people can be reached.</div><div class="note" style="margin-top:-4px">Open anyone's card and tap <b style="color:var(--ink)">Contact Window</b>. Outside their window, the Call, Text and Email buttons pause and point to the planner or day-of contact instead. ${Object.keys(S.reach || {}).length ? `Set for ${Object.entries(S.reach).map(([n, r]) => `<b style="color:var(--ink)">${esc(n.replace(/\b\w/g, x => x.toUpperCase()))}</b> (${reachLabel(r)})`).join(', ')}.` : 'Nobody has one yet.'}</div>
   <button class="btn alt" data-act="quietday">${I.moon} Keep the Bride and Groom Off-Limits on the Wedding Day</button>`;
   else if (k === 'auto') body = `<div class="lead">Small automations that save you typing. Tasks made this way show an Auto tag.</div><div class="autos">${AUTOS.map(a => sw('auto', a)).join('')}</div>`;
+  else if (k === 'push') body = pushBody();
   else if (k === 'remind') body = `<div class="lead">Put every upcoming task, payment and wedding-day time on your phone's calendar, with alerts.</div>
   <div class="note" style="margin-top:-4px">Payments remind you three days early and tasks on the day. Run it again after big changes. Your calendar app asks before adding anything.</div>
   <button class="btn plum" data-act="ics">${I.cal} Add Dates to My Calendar</button>`;
@@ -1812,6 +1878,7 @@ function setPage(k, focusId) {
   ${WHATS_NEW.map(([dt, items]) => `<div class="card"><b>${esc(longD(dt))}</b><ul class="chg">${items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}`; }
   sheet(`<h4>${SET_TITLES[k] || 'Settings'}</h4>${body}`);
   if (k === 'appver' && !VER.checking && !VER.state) checkVer();
+  if (k === 'push' && !PUSH.checked) pushCheck().then(pushRedraw);
   if (focusId) { const el = document.getElementById(focusId); if (el) { el.scrollIntoView({ block: 'center' }); el.focus({ preventScroll: true }); } }
 }
 function saveSettings() {
@@ -1829,6 +1896,7 @@ function saveSettings() {
 const APP_VER = '__APPVER__';
 const STANDALONE = !!(navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches));
 const WHATS_NEW = [
+  ['2026-12-15', ['Phone notifications: a morning summary, task and payment reminders, and a note when your partner changes the plan (Settings, Phone Notifications)', 'Pull to update now shows the WD logo with Pull, Release and Updating', 'Ready for the new web address on roveloper.com']],
   ['2026-12-12', ['Help Center: step-by-step guides with pictures, and a search box to find one fast', 'Search sits at the top right of every page, and now finds decisions, songs, photo shots, hotels, rides, rentals, packing, risks, budget lines and help guides too', 'Settings is split into sections: Wedding Details, RSVPs, Key Contacts, Who Can See This Plan, Smart Steps, Excel and more', 'Pull down from the top of a page in the Home Screen app to bring in the latest changes', 'App Version page with Update App and this list of changes']],
   ['2026-12-11', ['New narrated tour with chapters for creating your account, planning together and using a computer']],
   ['2026-12-10', ['Computer layout: a sidebar, a wider page and two columns of cards', 'Works without a connection once you have signed in on a phone; changes sync when you are back online', 'Change Password in Settings']],
@@ -1860,16 +1928,22 @@ async function pullRefresh() {
   render(); toast('Up to date');
 }
 (function pullToRefresh() {
+  /* Like the Deadline app: the WD logo drops in with a word under it. Pull, Release, then Updating with three dots. */
   if (!STANDALONE || !('ontouchstart' in window)) return;
   let y0 = null, pull = 0, ind = null, busy = false;
-  const show = d => {
-    if (!ind) { ind = document.createElement('div'); ind.className = 'ptr'; ind.innerHTML = I.refresh; document.body.appendChild(ind); }
-    ind.style.transform = `translate(-50%, ${Math.min(d, 90) - 50}px) rotate(${d * 3}deg)`; ind.classList.toggle('go', d > 80);
+  const show = (d, word) => {
+    if (!ind) { ind = document.createElement('div'); ind.className = 'ptr'; ind.setAttribute('role', 'status'); ind.innerHTML = '<span class="ptrmark">WD</span><span class="ptrword"></span>'; document.body.appendChild(ind); }
+    ind.style.transform = `translate(-50%, ${Math.min(d, 90) - 70}px)`; ind.style.opacity = Math.min(1, d / 70);
+    ind.classList.toggle('go', d > 80); ind.querySelector('.ptrword').innerHTML = word || (d > 80 ? 'Release to update' : 'Pull to update');
   };
   const hide = () => { if (ind) { ind.remove(); ind = null; } };
   document.addEventListener('touchstart', e => { y0 = (!busy && window.scrollY <= 0 && !layer.innerHTML && !document.querySelector('.cfm,.hzoom') && !e.target.closest('input,textarea,select,video,#gate')) ? e.touches[0].clientY : null; pull = 0; }, { passive: true });
   document.addEventListener('touchmove', e => { if (y0 === null) return; pull = (e.touches[0].clientY - y0) * 0.5; if (pull > 5 && window.scrollY <= 0) show(pull); else hide(); }, { passive: true });
-  document.addEventListener('touchend', async () => { if (y0 === null) return; y0 = null; if (pull <= 80) return hide(); show(90); ind.classList.add('spin'); busy = true; try { await pullRefresh(); } finally { busy = false; hide(); } }, { passive: true });
+  document.addEventListener('touchend', async () => {
+    if (y0 === null) return; y0 = null; if (pull <= 80) return hide();
+    show(90, 'Updating<i>.</i><i>.</i><i>.</i>'); ind.classList.add('busy'); busy = true;
+    try { await Promise.all([pullRefresh(), new Promise(ok => setTimeout(ok, 900))]); } finally { busy = false; hide(); }
+  }, { passive: true });
 })();
 
 /* ---------- Help Center ---------- */
@@ -2318,7 +2392,10 @@ document.addEventListener('click', e => {
   if (ds.act === 'impmode') { PENDING.mode = ds.v; return importSheet(); }
   if (ds.act === 'impgo') return PENDING?.mode === 'replace' ? confirmBox('Replace Everything?', 'Everything in the app is swapped for what’s in this Excel file. Tabs left blank in the file are cleared too.', 'Replace', applyImport) : applyImport();
   if (ds.act === 'savesettings') return saveSettings();
-  if (ds.act === 'notify') { S.notify[ds.k] = !S.notify[ds.k]; save(); t.setAttribute('aria-checked', S.notify[ds.k]); return toast(S.notify[ds.k] ? 'Notification on' : 'Notification off'); }
+  if (ds.act === 'pushon') return pushOn();
+  if (ds.act === 'pushoff') return pushOff();
+  if (ds.act === 'pushtest') return pushTest();
+  if (ds.act === 'pushpref') return pushPref(ds.k, t);
   if (ds.act === 'help-play') return helpSheet(true);
   if (ds.act === 'welcome-x') { S.seenWelcome = true; save(); return render(); }
   if (ds.act === 'toggledone') { UI.showDone = !UI.showDone; return render(); }
@@ -2384,14 +2461,15 @@ fromHash();
 
 /* ---------- Sign-in and a shared plan (Supabase) ---------- */
 const SB_URL = '__SB_URL__', SB_KEY = '__SB_KEY__';
-const SITE = 'https://solomonrowland.github.io/wedding-desk/';
+/* the address people open: this page's own address once it is online (old or new domain), otherwise the new one */
+const SITE = /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? location.origin + location.pathname.replace(/[^/]*$/, '') : 'https://weddingdesk.roveloper.com/';
 const ROLES = [['bride', 'Bride'], ['groom', 'Groom'], ['coordinator', 'Coordinator'], ['maid_of_honor', 'Maid of Honor'], ['best_man', 'Best Man'], ['bridesmaid', 'Bridesmaid'], ['groomsman', 'Groomsman'], ['brides_parents', 'Bride’s Parents'], ['grooms_parents', 'Groom’s Parents'], ['family', 'Family'], ['friend', 'Friend']];
 const ROLE = k => (ROLES.find(r => r[0] === k) || [k, k])[1];
 const ACCESS = { owner: ['Full Control', 'Everything, including inviting people. For the Bride and Groom.'], editor: ['Can Edit', 'Can change the plan. Good for your coordinator.'], viewer: ['View Only', 'Can look but not change anything.'] };
 const WD_RECOVERY = /type=recovery/.test(location.hash);
 const CLOUD = { on: false, sb: null, user: null, me: null, wid: null, ver: 0, base: null, members: [], timer: null, applying: false, pending: false, chan: null, warned: false };
 const DEVICE_ONLY = ['seenWelcome', 'role'];
-const cloudWanted = () => SB_URL.startsWith('https://') && SB_KEY.length > 20 && /(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+const cloudWanted = () => SB_URL.startsWith('https://') && SB_KEY.length > 20 && /(^|\.)github\.io$|(^|\.)roveloper\.com$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
 
 /* what goes to the cloud: the plan without device settings or vendor logins */
 function cloudData(src) {
@@ -2444,7 +2522,7 @@ async function cloudPush() {
   if (!CLOUD.wid || !CLOUD.pending) return;
   const data = cloudData(S);
   const { data: v, error } = await CLOUD.sb.rpc('wd_save', { p_wedding: CLOUD.wid, p_data: data, p_version: CLOUD.ver });
-  if (!error) { CLOUD.ver = v; CLOUD.base = data; CLOUD.pending = false; cloudMark(); if (CLOUD.offline) cloudResume(); return; }
+  if (!error) { pushChanged(); CLOUD.ver = v; CLOUD.base = data; CLOUD.pending = false; cloudMark(); if (CLOUD.offline) cloudResume(); return; }
   if (/conflict/.test(error.message)) { await cloudPull(true); return; }
   CLOUD.timer = setTimeout(cloudPush, 15000); // offline or busy: try again soon
 }
@@ -2477,7 +2555,7 @@ async function cloudEnter(m, quiet) {
   const saved = cloudSaved(), stale = !!saved && saved.sync.wid !== m.wedding_id; /* stale: this phone still holds a different wedding */
   CLOUD.me = m; CLOUD.wid = m.wedding_id; CLOUD.offline = false;
   try { localStorage.setItem('wd-cloud-wid', m.wedding_id); localStorage.setItem(ME_KEY, JSON.stringify(m)); } catch (e) {}
-  await cloudMembers();
+  await cloudMembers(); pushCheck();
   if (!row.data || !Object.keys(row.data).length) {
     CLOUD.ver = row.version;
     if (m.access !== 'viewer') { if (!S.own || stale) startFresh(); S.role = m.role; CLOUD.base = {}; CLOUD.pending = true; await cloudPush(); }
@@ -2609,6 +2687,7 @@ document.addEventListener('keydown', e => { if (e.key !== 'Enter' || !e.target.c
 async function cloudSignOut() {
   if (CLOUD.pending && !CLOUD.offline) await cloudPush();
   if (CLOUD.chan) CLOUD.sb.removeChannel(CLOUD.chan);
+  if (PUSH.on) await Promise.race([pushOff(), new Promise(ok => setTimeout(ok, 3000))]);
   try { await CLOUD.sb.auth.signOut(); } catch (e) {}
   cloudForget(); location.reload();
 }

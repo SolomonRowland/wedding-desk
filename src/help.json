@@ -41,6 +41,7 @@
     "together",
     "share",
     "excel",
+    "notify",
     "remind",
     "settings",
     "update"
@@ -667,7 +668,7 @@
    "steps": [
     [
      "The sections",
-     "<b>Your Wedding</b>: Wedding Details, RSVPs and Key Contacts. <b>People</b>: Who Can See This Plan, My Account and Contact Windows. <b>Helpers</b>: Smart Steps and Reminders. <b>Your Data</b>: Excel and Backup. <b>Help and App</b>: this Help Center, the tour, App Version and the Privacy Policy.",
+     "<b>Your Wedding</b>: Wedding Details, RSVPs and Key Contacts. <b>People</b>: Who Can See This Plan, My Account and Contact Windows. <b>Helpers</b>: Smart Steps, Phone Notifications and Reminders. <b>Your Data</b>: Excel and Backup. <b>Help and App</b>: this Help Center, the tour, App Version and the Privacy Policy.",
      "set-menu"
     ],
     [
@@ -697,8 +698,8 @@
    "steps": [
     [
      "Pull down to refresh",
-     "In the app on your Home Screen, pull down from the top of any page and let go when the circle turns. It brings in the latest changes from everyone and checks for a new version.",
-     ""
+     "In the app on your Home Screen, pull down from the top of any page. The WD logo drops in and says <b>Pull to update</b>, then <b>Release to update</b>. Let go and it says <b>Updating…</b> while it brings in the latest changes from everyone and checks for a new version.",
+     "notify-pull"
     ],
     [
      "App Version",
@@ -712,6 +713,43 @@
    ],
    "see": [
     "settings"
+   ]
+  },
+  "notify": {
+   "t": "Phone Notifications",
+   "s": "Reminders and partner updates on your phone",
+   "intro": "Get a morning summary, reminders before tasks and payments are due, and a note when your partner changes the plan. Each phone is turned on separately, and you need to be signed in.",
+   "steps": [
+    [
+     "On iPhone, use the Home Screen app",
+     "Notifications on iPhone only work from the app on your Home Screen. In Safari, tap the Share button, then <b>Add to Home Screen</b>, then open The Wedding Desk from there and sign in.",
+     ""
+    ],
+    [
+     "Turn them on",
+     "Open Settings, then <b>Phone Notifications</b>, and tap <b>Turn On Notifications</b>. When your phone asks, tap <b>Allow</b>. Tap <b>Send a Test</b> to make sure one arrives.",
+     "notify-on"
+    ],
+    [
+     "Choose what to get",
+     "Switch each kind on or off: <b>Morning Summary</b> at 8 AM, <b>Task Reminders</b> three days ahead, <b>Payment Reminders</b> a week and three days ahead, and <b>Plan Updates</b> when someone else changes the plan.",
+     "notify-on"
+    ],
+    [
+     "Tap a notification",
+     "It opens the app on the right page: Plan for tasks, Money for payments, Home for everything else.",
+     ""
+    ]
+   ],
+   "tips": [
+    "Reminders only arrive between 8 AM and 9 PM your time.",
+    "Blocked by mistake? On iPhone open the Settings app, then Notifications, then Wedding Desk, and turn on Allow Notifications.",
+    "Signing out turns notifications off for that phone."
+   ],
+   "see": [
+    "update",
+    "settings",
+    "remind"
    ]
   }
  }

@@ -12,6 +12,7 @@ node tests/sign-in.js          # create account, sign in, wrong password, duplic
 node tests/sharing.js          # Bride, Groom, coordinator and a viewer on one plan, plus pull to refresh
 node tests/who-can-see.js      # the people list and invites in Settings
 node tests/offline.js          # open and edit with no connection, then merge when back online
+node tests/notifications.js    # phone notifications on and off, test message, sign-out cleanup, pull to update
 node tests/help-pictures.js    # retakes the Help Center pictures into build/help-shots (not a pass/fail test)
 ```
 

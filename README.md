@@ -2,7 +2,7 @@
 
 A wedding planning app for phone and computer: tasks, decisions, guests, seating, budget, payments and vendors in one place, shared with your partner and wedding party.
 
-**Open it:** https://solomonrowland.github.io/wedding-desk/
+**Open it:** https://solomonrowland.github.io/wedding-desk/ (moving to https://weddingdesk.roveloper.com/ once its DNS is set up; the old address then forwards there)
 
 - **iPhone:** open the link in Safari, tap Share, then Add to Home Screen.
 - **Android:** open the link in Chrome, tap the menu, then Install app.
@@ -24,6 +24,8 @@ Create an account with your name, email and a password. The Bride or Groom start
 | `help/img/` | Help Center pictures (made-up example wedding only). The build also tucks them into the one-file preview |
 | `sw.js` | Offline support. Bump `CACHE` on every release; its number is also the version shown in Settings, App Version |
 | `lib/` | jsPDF (PDFs), SheetJS (Excel) and Supabase (sign-in and sharing) |
+| `supabase/push.sql` | Phone notifications: the phones table and the 15-minute schedule. Run after setup.sql |
+| `supabase/functions/wd-notify/` | The function that sends notifications. Deploy in Supabase, Edge Functions, with Verify JWT off |
 | `supabase/setup.sql` | Database tables, access rules and functions. Paste into the Supabase SQL Editor and run. Safe to run again |
 | `tests/` | Browser tests. See `tests/README.md` |
 | `wedding-desk-template.xlsx` | Blank Excel template the app fills in for Download Excel |
