@@ -65,7 +65,10 @@ async function tick(db: any) {
   for (const [wid, list_] of Object.entries(byWedding)) {
     const { data: row } = await db.from('wedding_state').select('data').eq('wedding_id', wid).single();
     const data = row?.data || {};
+    const { data: mem } = await db.from('members').select('user_id').eq('wedding_id', wid);
+    const still = new Set((mem || []).map((m: any) => m.user_id));
     for (const s of list_) {
+      if (!still.has(s.user_id)) { await db.from('push_subs').delete().eq('endpoint', s.endpoint); continue; } // removed from the wedding
       const L = local(s.tz || 'America/New_York');
       if (L.hour < 8 || L.hour >= 21) continue; // only between 8 AM and 9 PM on that phone
       const d = dueToday(data, s.tz), P = s.prefs || {}, k = (x: string) => `${x}:${s.endpoint.slice(-40)}:${d.today}`;
