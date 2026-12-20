@@ -449,7 +449,7 @@ input.tick { width: 22px; height: 22px; accent-color: var(--plum); flex: none; }
 }
 
 /* v15: Tend-style header band */
-.top { position: relative; top: auto; z-index: 2; display: grid; gap: 14px; background: linear-gradient(155deg, #953735 0%, #A9504D 100%); color: #fff; padding: calc(18px + env(safe-area-inset-top, 0px)) max(18px, env(safe-area-inset-right, 0px)) 16px max(18px, env(safe-area-inset-left, 0px)); border: 0; border-radius: 0 0 26px 26px; overflow: hidden; margin-bottom: 14px; }
+.top { position: relative; top: auto; z-index: 2; display: grid; gap: 14px; background: linear-gradient(155deg, #953735 0%, #A9504D 100%); color: #fff; padding: calc(18px + env(safe-area-inset-top, 0px) + min(28px, env(safe-area-inset-top, 0px))) max(18px, env(safe-area-inset-right, 0px)) 16px max(18px, env(safe-area-inset-left, 0px)); border: 0; border-radius: 0 0 26px 26px; overflow: hidden; margin-bottom: 14px; }
 .top::after { content: ""; position: absolute; right: -50px; top: -60px; width: 190px; height: 190px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.14); pointer-events: none; }
 .top > * { position: relative; z-index: 1; }
 .top { justify-content: normal; grid-template-columns: minmax(0,1fr); }
@@ -647,7 +647,7 @@ body:has(#layer .scrim) { overflow: hidden; }
 .hzoom { position: fixed; inset: 0; z-index: 9999; background: rgba(40,20,24,.88); display: grid; place-items: center; padding: calc(env(safe-area-inset-top) + 16px) 12px calc(env(safe-area-inset-bottom) + 16px); cursor: zoom-out; }
 .hzoom img { max-width: min(100%, 560px); max-height: 100%; border-radius: 12px; background: #fff; object-fit: contain; }
 .hzoom .iconbtn { position: absolute; top: calc(env(safe-area-inset-top) + 12px); right: 12px; }
-.ptr { position: fixed; top: calc(env(safe-area-inset-top) + 10px); left: 50%; z-index: 60; display: grid; justify-items: center; gap: 6px; pointer-events: none; transition: opacity .1s; }
+.ptr { position: fixed; top: calc(env(safe-area-inset-top, 0px) + min(28px, env(safe-area-inset-top, 0px)) + 10px); left: 50%; z-index: 60; display: grid; justify-items: center; gap: 6px; pointer-events: none; transition: opacity .1s; }
 .ptrmark { width: 46px; height: 46px; border-radius: 13px; background: #F3EBE2; color: #74283A; display: grid; place-items: center; font: 600 21px var(--display); letter-spacing: -.02em; box-shadow: 0 4px 14px rgba(116,40,58,.22); transition: transform .15s; }
 .ptr.go .ptrmark { transform: scale(1.08); } .ptr.busy .ptrmark { animation: ptrpulse 1s ease-in-out infinite; }
 .ptrword { font: 600 12.5px var(--body); color: var(--deep); background: var(--surface); padding: 4px 11px; border-radius: 99px; box-shadow: 0 2px 8px rgba(0,0,0,.08); white-space: nowrap; }
@@ -1896,6 +1896,7 @@ function saveSettings() {
 const APP_VER = '__APPVER__';
 const STANDALONE = !!(navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches));
 const WHATS_NEW = [
+  ['2026-12-20', ['iPhone: the top of the Home Screen app no longer sits under the iOS 26 blur']],
   ['2026-12-15', ['Phone notifications: a morning summary, task and payment reminders, and a note when your partner changes the plan (Settings, Phone Notifications)', 'Pull to update now shows the WD logo with Pull, Release and Updating', 'Ready for the new web address on roveloper.com']],
   ['2026-12-12', ['Help Center: step-by-step guides with pictures, and a search box to find one fast', 'Search sits at the top right of every page, and now finds decisions, songs, photo shots, hotels, rides, rentals, packing, risks, budget lines and help guides too', 'Settings is split into sections: Wedding Details, RSVPs, Key Contacts, Who Can See This Plan, Smart Steps, Excel and more', 'Pull down from the top of a page in the Home Screen app to bring in the latest changes', 'App Version page with Update App and this list of changes']],
   ['2026-12-11', ['New narrated tour with chapters for creating your account, planning together and using a computer']],
